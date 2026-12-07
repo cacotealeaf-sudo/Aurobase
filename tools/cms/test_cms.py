@@ -253,10 +253,11 @@ class AuditTest(SiteCopy):
         for oid, o in offers.items():
             self.assertTrue(os.path.exists(os.path.join(REPO, o['file'])), o['file'])
             self.assertIn(o['lead_type'], chips, oid)
-        for rel in ('nexus.html', 'fsc-ai-guideline.html'):
+        for rel, pdf in (('nexus.html', 'fsc-ai-guideline-checklist.pdf'), ('fsc-ai-guideline.html', 'fsc-ai-guideline-checklist.pdf'),
+                         ('llm-gateway-guide.html', 'llm-gateway-poc-worksheet.pdf')):
             page = self.page(rel)
             self.assertIn('class="lm-form"', page, rel)
-            self.assertIn('data-lead-file="downloads/fsc-ai-guideline-checklist.pdf"', page, rel)
+            self.assertIn('data-lead-file="downloads/%s"' % pdf, page, rel)
             self.assertIn('<script src="js/lead-magnet.js" defer></script>', page, rel)
         # 搬走的段落不再留在平台總覽，各自成頁
         nx = self.page('nexus.html')
@@ -265,6 +266,13 @@ class AuditTest(SiteCopy):
         for rel in ('nexus-os.html', 'voice-studio.html'):
             self.assertIn(rel, self.page('sitemap.xml'))
             self.assertIn('"@type": "FAQPage"', self.page(rel), rel)
+
+    def test_conversion_events_reach_ga4_only_on_production_without_extra_page_views(self):
+        # GTM 沒有這些事件的觸發條件，site-events.js 直接送 GA4：只在正式網域、不多送瀏覽、不把 gtm.* 欄位帶過去
+        js = self.page('js/site-events.js')
+        self.assertIn("/(^|\\.)aurobase\\.com$/.test(location.hostname) ? 'G-5ENB94SQ7C' : null", js)
+        self.assertIn('send_page_view: false', js)
+        self.assertLess(js.index('var p = { send_to: GA_ID }'), js.index('window.dataLayer.push(o)'))
 
     def test_every_hand_written_page_has_breadcrumb_and_entity_aliases(self):
         # 手寫頁（首頁除外）都要有 BreadcrumbList；Organization 列出對外品牌名「奧洛 Aurobase」，AI 引擎才對得到同一個實體

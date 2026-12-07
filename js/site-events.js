@@ -6,13 +6,32 @@
  *   contact_click    點電話或 Email（method：phone / email）
  *   outbound_click   點到其他網站（link_url）
  *   file_download    下載 PDF 等檔案（file_name）
- * 不送姓名、Email、電話等表單內容。 */
+ * 不送姓名、Email、電話等表單內容。
+ *
+ * 直接送 GA4：2026-12-07 查 GTM 已發布的版本 14，上列事件仍沒有觸發條件，GA4 收不到。
+ * 所以本檔在正式網域另以 gtag 直接送到 GA4（send_page_view:false，不會多算瀏覽）。
+ * 日後若在 GTM 替這些事件加了 GA4 事件代碼，要把 GA_ID 改成 null，否則同一個事件會算兩次。 */
 (function () {
   window.dataLayer = window.dataLayer || [];
+  var GA_ID = /(^|\.)aurobase\.com$/.test(location.hostname) ? 'G-5ENB94SQ7C' : null;   // 本機預覽不送
+  var gtag = function () { window.dataLayer.push(arguments); };
+  if (GA_ID) {
+    gtag('js', new Date());
+    gtag('config', GA_ID, { send_page_view: false });
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(tag);
+  }
+
   window.auroTrack = function (event, params) {
     var o = { event: event, page_title: document.title.split('｜')[0].trim() };
     for (var k in params) if (Object.prototype.hasOwnProperty.call(params, k)) o[k] = params[k];
+    // 先複製參數再推 dataLayer：GTM 會在推進去的物件上加 gtm.uniqueEventId，不要一起送到 GA4
+    var p = { send_to: GA_ID };
+    for (var j in o) if (j !== 'event') p[j] = o[j];
     window.dataLayer.push(o);
+    if (GA_ID) gtag('event', event, p);
   };
 
   document.addEventListener('click', function (e) {

@@ -15,6 +15,11 @@ WORK = os.path.join(ROOT, 'tools', 'guides', 'fsc-checklist')
 OUT = os.path.join(ROOT, 'downloads', 'fsc-ai-guideline-checklist.pdf')
 VERSION, DATE = 'v1.0', '2026 年 11 月 23 日'
 TITLE = '金融業運用 AI 指引落實檢核表'
+# 字型讀 repo 內的宙黑體完整檔（tools/fonts/）。品牌樣式表 report.css 指定的是舊字族名稱，
+# 這裡把那幾個名稱都指到宙黑體，PDF 才會跟網站同一套字。
+FONTS = '''  @font-face { font-family: 'Zev Hei TC'; font-weight: 300 900; src: url('file://%s/tools/fonts/ZevHeiTC-F-VF.woff2') format('woff2'); }
+  @font-face { font-family: 'LINE Seed TW'; font-weight: 300 900; src: url('file://%s/tools/fonts/ZevHeiTC-F-VF.woff2') format('woff2'); }
+  @font-face { font-family: 'LINE Seed Sans'; font-weight: 300 900; src: url('file://%s/tools/fonts/ZevHeiTC-F-VF.woff2') format('woff2'); }''' % ((ROOT,) * 3)
 
 
 def plain(x):
@@ -70,11 +75,7 @@ def page():
 <meta name="author" content="奧洛股份有限公司">
 <link rel="stylesheet" href="{SKILL}/brand/report.css">
 <style>
-  /* 字型讀 repo 內的宙黑體完整檔（tools/fonts/）。品牌樣式表 report.css 指定的是舊字族名稱，
-     這裡把那幾個名稱都指到宙黑體，PDF 才會跟網站同一套字。 */
-  @font-face {{ font-family: 'Zev Hei TC'; font-weight: 300 900; src: url('file://{ROOT}/tools/fonts/ZevHeiTC-F-VF.woff2') format('woff2'); }}
-  @font-face {{ font-family: 'LINE Seed TW'; font-weight: 300 900; src: url('file://{ROOT}/tools/fonts/ZevHeiTC-F-VF.woff2') format('woff2'); }}
-  @font-face {{ font-family: 'LINE Seed Sans'; font-weight: 300 900; src: url('file://{ROOT}/tools/fonts/ZevHeiTC-F-VF.woff2') format('woff2'); }}
+{FONTS}
   html {{ --doc-title: '{TITLE} {VERSION}'; --doc-confidential: '公開文件'; }}
   table.chk td.st {{ white-space: nowrap; }}
   table.chk td.st .cb + .cb {{ margin-left: 2.4mm; }}
@@ -179,10 +180,11 @@ def page():
 '''
 
 
-if __name__ == '__main__':
-    os.makedirs(WORK, exist_ok=True)
-    src = os.path.join(WORK, 'fsc-ai-guideline-checklist.html')
-    open(src, 'w', encoding='utf-8').write(page())
+def render_pdf(html_text, work, name, out):
+    """用 company-report 的 build.sh 把 HTML 印成 PDF，複製到 out。要在沙箱外跑（沙箱擋 Google Fonts）。"""
+    os.makedirs(work, exist_ok=True)
+    src = os.path.join(work, name + '.html')
+    open(src, 'w', encoding='utf-8').write(html_text)
     # 使用者自己的 Chrome 開著時，headless Chrome 共用同一個設定檔會卡住不出 PDF：包一層指定獨立的 --user-data-dir
     import tempfile
     tmp = tempfile.mkdtemp()
@@ -191,6 +193,10 @@ if __name__ == '__main__':
     os.chmod(wrapper, 0o755)
     subprocess.run([os.path.join(SKILL, 'scripts', 'build.sh'), src], check=True, env=dict(os.environ, CHROME=wrapper))
     shutil.rmtree(tmp, ignore_errors=True)
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    shutil.copy(src[:-5] + '.pdf', OUT)
-    print('wrote', os.path.relpath(OUT, ROOT))
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    shutil.copy(src[:-5] + '.pdf', out)
+    print('wrote', os.path.relpath(out, ROOT))
+
+
+if __name__ == '__main__':
+    render_pdf(page(), WORK, 'fsc-ai-guideline-checklist', OUT)

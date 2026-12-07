@@ -9,6 +9,15 @@
       "heading": "下載「金融業 AI 指引落實檢核表」",
       "text": "把金管會指引整理成可勾選的檢核表：六項風險分級因素、六章的檢核項目與應留下的紀錄、委外與採購檢核，以及 AURO NEXUS 的對應表。留下工作 Email 即可下載 PDF。",
       "button": "取得檢核表"
+    },
+    "llm-gateway-poc": {
+      "name": "地端 LLM 閘道 POC 驗證表",
+      "file": "downloads/llm-gateway-poc-worksheet.pdf",
+      "source": "tools/guides/llm_gateway_poc.py",
+      "lead_type": "AURO NEXUS AI 治理平台",
+      "heading": "下載「地端 LLM 閘道 POC 驗證表」",
+      "text": "把這 10 項整理成可以直接帶進 POC 的驗證表：每一項附驗證步驟，可同時記錄兩個方案的結果與佐證，並附 Forge 的對應做法。留下工作 Email 即可下載 PDF。",
+      "button": "取得驗證表"
     }
   }
 }

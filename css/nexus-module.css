@@ -216,8 +216,7 @@ body {
     .nm-hero .hero-tagline { margin-top: 1rem; }
     .nm-hero .hero-actions { margin-top: 1.5rem; }
     .nm-links { grid-template-columns: 1fr 1fr; }
-    .qf-fab { width: 48px; height: 48px; padding: 0; right: 16px; bottom: 16px; justify-content: center; }
-    .qf-fab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .qf-fab { height: 48px; padding: 0 16px 0 14px; gap: 8px; font-size: 14px; right: 16px; bottom: 16px; }
 }
 
 /* ── 內文連結用產品色（全站預設連結色是品牌橘） ── */

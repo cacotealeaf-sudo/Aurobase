@@ -154,8 +154,8 @@ body.modal-open .colorlib-nav-toggle { visibility: hidden !important; }
 .qf-btn[hidden] { display: none; }
 
 @media (max-width: 575.98px) {
-  .qf-fab { right: 16px; bottom: 16px; width: 56px; height: 56px; padding: 0; justify-content: center; }
-  .qf-fab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  /* 手機也顯示「免費諮詢」字樣：只有圖示的圓鈕看不出能做什麼（2026-12-07） */
+  .qf-fab { right: 16px; bottom: 16px; height: 48px; padding: 0 16px 0 14px; gap: 8px; font-size: 14px; }
   /* Bottom sheet on phones */
   .qf-modal .modal-dialog { margin: 0; max-width: none; min-height: 100%; display: flex; align-items: flex-end; }
   .qf-modal.fade .modal-dialog { transform: translateY(40px); }

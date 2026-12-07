@@ -35,9 +35,12 @@ forge = '''    <p class="gd-note">奧洛的 <a href="nexus-forge.html">Forge</a>
 sections = [
   section('gd-answer', '01', '一段話看懂', 'AI 閘道是什麼、選型先看什麼', answer),
   section('gd-check', '02', '選型清單', '要確認的 10 件事', check),
+  # 留 Email 下載本清單的 POC 驗證表（表單由 tools/build-module-pages.py 依 _offers.json 填入）
+  '\n  <section class="idx-section idx-wrap gd-offer"><!-- LEAD-OFFER:BEGIN llm-gateway-poc --><!-- LEAD-OFFER:END --></section>\n',
   section('gd-forge', '03', '奧洛的做法', 'Forge 怎麼對應這份清單', forge, more=('nexus-forge.html', 'Forge 產品頁'), last=True),
 ]
-build('llm-gateway-guide.html',
+if __name__ == '__main__':
+  build('llm-gateway-guide.html',
       '地端 LLM 閘道選型清單｜10 項確認重點｜奧洛 Aurobase',
       '企業導入生成式 AI 時，所有請求應先經過 AI 閘道（LLM Gateway）。本文整理地端 LLM 閘道選型要確認的 10 件事，每一項附 POC 的驗證方法，適用要在自有環境導入 AI 的金融、醫療與公部門。',
       ['LLM Gateway', 'AI 閘道', '地端 LLM', '地端 AI', 'LLM 閘道選型', '企業導入生成式 AI', 'AI 稽核軌跡', '私有化 AI', '奧洛', 'Aurobase'],
@@ -48,4 +51,4 @@ build('llm-gateway-guide.html',
       end=('想在自己的環境驗證這 10 項？',
            '告訴我們要接的模型、要開放的部門，以及資料能不能離開機房。業務會安排一場線上簡報或需求訪談，再一起決定 POC 要驗證哪些項目。',
            '安排 POC'))
-print('ok')
+  print('ok')
