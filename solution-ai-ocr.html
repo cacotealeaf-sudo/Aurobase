@@ -66,15 +66,6 @@
       "isRelatedTo": [
         {
           "@id": "https://aurobase.com/nexus-insight.html#software"
-        },
-        {
-          "@id": "https://aurobase.com/nexus-saga.html#software"
-        },
-        {
-          "@id": "https://aurobase.com/nexus-forge.html#software"
-        },
-        {
-          "@id": "https://aurobase.com/nexus-auro.html#software"
         }
       ]
     },
@@ -612,7 +603,7 @@
                             <p class="section-label">MEASURED</p>
                             <h2 class="section-heading">實際跑出來的數字</h2>
                             <p class="section-intro">以下為 8 份上市公司公開財報的實測結果（保留集為未參與調校的資料）。</p>
-                            <div class="nm-metrics"><div class="nm-metric"><b>99.5%</b><span>頁面分類</span><p>保留集 393 頁的報表類型判斷正確率。</p></div><div class="nm-metric"><b>63／63</b><span>關鍵科目</span><p>保留集的關鍵科目全數擷取正確。</p></div><div class="nm-metric"><b>0 筆</b><span>錯值</span><p>兩組資料都沒有錯值、期別錯誤或勾稽假通過；擷取不到的科目以「缺值」呈現。</p></div><div class="nm-metric"><b>30／30</b><span>字型竄改偵測</span><p>植入字型竄改的欄位全數偵測，在 16 份真實報表上誤報 0。</p></div></div>
+                            <div class="nm-metrics"><div class="nm-metric"><b>99.5%</b><span>頁面分類</span><p>保留集 393 頁的報表類型判斷正確率。</p></div><div class="nm-metric"><b>63／63</b><span>關鍵科目</span><p>保留集的關鍵科目全數擷取正確。</p></div><div class="nm-metric"><b>0 筆</b><span>錯值</span><p>兩組資料都沒有錯值、期別錯誤或勾稽假通過；擷取不到的科目以「缺值」呈現。</p></div><div class="nm-metric"><b>30／30</b><span>文字層竄改偵測</span><p>植入竄改的 30 個數值欄位全數標出；16 份真實數位財報約 580 個欄位，誤報 0。</p></div></div>
                             <div class="nm-proofs"></div>
                         </div>
                     </div>
@@ -661,8 +652,8 @@
                         <div class="col-md-12">
                             <p class="section-label">ON THE PLATFORM</p>
                             <h2 class="section-heading">由哪些平台模組組成</h2>
-                            <div class="platform-text">AI OCR 智慧文件辨識與 <a href="nexus-insight.html">Insight</a> 同屬平台的知識能力，由文件辨識引擎、勾稽規則集與人工覆核流程組成。辨識後的文件如需分級、保存與稽核，可搭配 <a href="nexus-saga.html">SAGA</a>；需要串進 AI 流程時，可搭配 <a href="nexus-forge.html">Forge</a> 與 <a href="nexus-auro.html">Auro</a>。</div>
-                            <div class="nm-links"><a class="nm-link" href="nexus-insight.html"><b>Insight</b><span>企業知識萃取與治理</span></a><a class="nm-link" href="nexus-saga.html"><b>SAGA</b><span>非結構化資料治理</span></a><a class="nm-link" href="nexus-forge.html"><b>Forge</b><span>治理化 AI 閘道</span></a><a class="nm-link" href="nexus-auro.html"><b>Auro</b><span>AI 任務編排</span></a><a class="nm-link" href="nexus.html#platform"><b>AURO NEXUS</b><span>平台總覽與全部模組</span></a></div>
+                            <div class="platform-text">AI OCR 智慧文件辨識與 <a href="nexus-insight.html">Insight</a> 同屬平台的知識能力，以獨立的文件辨識引擎交付，由辨識引擎、勾稽規則集與人工覆核流程組成，不依賴平台其他元件即可運作；辨識結果以 JSON 回傳，並在處理完成時通知後端系統。</div>
+                            <div class="nm-links"><a class="nm-link" href="nexus-insight.html"><b>Insight</b><span>企業知識萃取與治理</span></a><a class="nm-link" href="nexus.html#platform"><b>AURO NEXUS</b><span>平台總覽與全部模組</span></a></div>
                         </div>
                     </div>
                 </div>
@@ -678,7 +669,7 @@
                             <div class="row">
                                 <div class="col-lg-4 col-md-6 mb-4">
                                     <div class="deploy-card"><span class="deploy-tag">雲端</span>
-                                        <h3>公有雲台灣區域</h3><p>以容器部署於公有雲的台灣區域（例如 Google Cloud 台灣區域）的虛擬機或 Kubernetes，資料留在台灣。</p></div></div>
+                                        <h3>公有雲台灣區域</h3><p>以容器部署於公有雲的台灣區域（例如 Google Cloud 台灣區域）的虛擬機，資料留在台灣。</p></div></div>
                                 <div class="col-lg-4 col-md-6 mb-4">
                                     <div class="deploy-card"><span class="deploy-tag">地端</span>
                                         <h3>機房內、資料不跨境</h3><p>於自有機房以 Podman 載入映像並以非 root 身分執行；儲存與備份都在本機，對外只連白名單內的完成通知；手寫抄寫也使用地端模型。</p></div></div>

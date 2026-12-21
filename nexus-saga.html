@@ -18,7 +18,7 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="SAGA 非結構化資料治理｜讓每一個治理動作都留下查得到的紀錄">
-    <meta property="article:modified_time" content="2026-10-30">
+    <meta property="article:modified_time" content="2026-12-21">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="非結構化資料治理｜SAGA 資料分級、保存期限與稽核鏈">
     <meta name="twitter:description" content="SAGA 是奧洛（Aurobase）的非結構化資料治理平台：資料盤點與血緣、分級與保存期限、法律保全、四眼簽核與 AI 使用溯源由伺服器強制執行，每一次治理動作寫入只能附加的雜湊鏈稽核紀錄，竄改可被偵測，可地端離線部署。">
@@ -64,7 +64,7 @@
         "audienceType": "法遵與稽核單位、資料治理與紀錄管理、導入 AI 的金融機構"
       },
       "keywords": "資料治理, 非結構化資料治理, 資料治理平台, 資料分級, 保存期限, 法律保全, 稽核軌跡, WORM, 資料血緣, 四眼原則, AI 治理, 金融資料治理",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-12-21",
       "featureList": [
         "資料盤點與目錄",
         "生命週期與保存",
@@ -162,7 +162,7 @@
       "name": "非結構化資料治理｜SAGA 資料分級、保存期限與稽核鏈",
       "description": "SAGA 是奧洛（Aurobase）的非結構化資料治理平台：資料盤點與血緣、分級與保存期限、法律保全、四眼簽核與 AI 使用溯源由伺服器強制執行，每一次治理動作寫入只能附加的雜湊鏈稽核紀錄，竄改可被偵測，可地端離線部署。",
       "inLanguage": "zh-Hant-TW",
-      "dateModified": "2026-10-30",
+      "dateModified": "2026-12-21",
       "about": [
         {
           "@id": "https://aurobase.com/nexus-saga.html#software"
@@ -304,7 +304,7 @@
           "name": "SAGA 會讀取我們檔案裡的內容嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不會。SAGA 盤點 NAS 與檔案系統時只讀檔名、副檔名、大小與修改時間，不開啟檔案內容；文件內容的解析與分類需由上游提供。"
+            "text": "不會。SAGA 盤點 NAS 與檔案系統時只讀檔名、副檔名、大小與修改時間，不開啟檔案內容；文件內容的解析與分類需由上游提供。使用分級建議時，使用者貼上的內容或指定的 Insight 文件會送往 Insight 做實體辨識。"
           }
         },
         {
@@ -566,7 +566,7 @@
                             <div class="row">
                                 <div class="col-lg-4 col-md-6 mb-4">
                                     <div class="cap-card"><div class="icon-wrap"><i class="iconoir-database"></i></div>
-                                        <h3>資料盤點與目錄</h3><ul><li>從 Oracle、SQL Server、MySQL、PostgreSQL、Hive <b>唯讀</b>收割表、欄位、型別、主鍵、外鍵、註解與檢視表定義。</li><li>NAS／檔案系統只讀檔名、副檔名、大小與修改時間，<b>不開啟檔案內容</b>。</li><li>血緣由外鍵、檢視表定義、預存程序相依、來源系統、AI 使用紀錄與資料共享推導，並可匯入 Apache Atlas 與接收 OpenLineage 事件。</li><li>業務詞彙表、欄位級對應與當責矩陣。</li></ul></div></div>
+                                        <h3>資料盤點與目錄</h3><ul><li>從 Oracle、SQL Server、MySQL、PostgreSQL、Hive <b>唯讀</b>收割表、欄位、型別、主鍵、外鍵、註解與檢視表定義。</li><li>NAS／檔案系統只讀檔名、副檔名、大小與修改時間，<b>不開啟檔案內容</b>。</li><li>血緣由外鍵、檢視表定義、預存程序相依、來源系統、AI 使用紀錄與資料共享推導，並可匯入 Apache Atlas 與接收 OpenLineage 事件。</li><li>業務詞彙表、欄位級對應與當責矩陣。</li><li>分級建議：貼上內容或指定 <a href="nexus-insight.html">Insight</a> 文件，由實體辨識提出建議密級；結果標示 AI 建議、部分偵測或規則預設，不覆寫人工決定。</li></ul></div></div>
                                 <div class="col-lg-4 col-md-6 mb-4">
                                     <div class="cap-card"><div class="icon-wrap"><i class="iconoir-hourglass"></i></div>
                                         <h3>生命週期與保存</h3><ul><li>分媒體設定保存期限，預設值依機構政策調整。</li><li>保存期限未到，伺服器拒絕銷毀。</li><li>法律保全中的紀錄無法銷毀。</li><li>銷毀證明含簽核鏈與雜湊，可離線驗證。</li></ul></div></div>
@@ -575,7 +575,7 @@
                                         <h3>稽核鏈</h3><ul><li>雜湊鏈稽核紀錄，資料庫層以只能附加的觸發器擋下修改與刪除。</li><li>完整性驗證逐筆重算雜湊，斷鏈時指出斷在第幾筆。</li></ul></div></div>
                                 <div class="col-lg-4 col-md-6 mb-4">
                                     <div class="cap-card"><div class="icon-wrap"><i class="iconoir-share-android"></i></div>
-                                        <h3>資料共享治理</h3><ul><li>對手方評估、再識別風險分級、同意管理與當事人權利（查詢、更正、停止使用）。</li><li>利益衝突隔離：同一衝突類別內存取過 A 公司，就不能再存取 B 公司；隔離範圍於導入時設定。</li></ul></div></div>
+                                        <h3>資料共享治理</h3><ul><li>對手方評估、再識別風險分級、同意管理與當事人權利（查詢、更正、停止使用）。</li><li>利益衝突隔離：同一衝突類別內存取過 A 公司，就不能再存取 B 公司；隔離範圍於導入時設定。</li><li>資料存取授予被回收、到期、被新授予取代，或申請人帳號停用時，系統發出失效事件，供下游系統（例如知識庫索引）停止沿用舊範圍。</li></ul></div></div>
                                 <div class="col-lg-4 col-md-6 mb-4">
                                     <div class="cap-card"><div class="icon-wrap"><i class="iconoir-brain"></i></div>
                                         <h3>AI 治理</h3><ul><li>AI 使用溯源：一次 AI 決策引用了哪些來源、當下的密級。</li><li>反向影響分析：資料被銷毀或降級後，找出過去引用過它的 AI 決策。</li><li>模型登錄：公平性與穩健性評估，未評估的模型不能用在高風險用途。</li></ul></div></div>
@@ -584,7 +584,7 @@
                                         <h3>品質與施行</h3><ul><li>完整、唯一、時效、有效、準確、一致六類品質規則與計分卡。</li><li>品質判定接在共享閘上，未達標的資料無法分享出去。</li><li>把核定的遮罩規則推到執行點（例如 Apache Ranger），再回讀實況比對核定與實際。</li></ul></div></div>
                                 <div class="col-lg-6 col-md-6 mb-4">
                                     <div class="cap-card"><div class="icon-wrap"><i class="iconoir-user-badge-check"></i></div>
-                                        <h3>權責與流程</h3><ul><li>六種角色，稽核員唯讀；其餘角色依權限矩陣逐項控制。</li><li>敏感變更需第二人簽核，提案人不能自己核准。</li><li>治理流程可組裝成例行作業，每次執行都留下紀錄。</li></ul></div></div>
+                                        <h3>權責與流程</h3><ul><li>六種角色，稽核員唯讀；其餘角色依權限矩陣逐項控制。</li><li>敏感變更需第二人簽核，提案人不能自己核准。</li><li>治理流程可組裝成例行作業，每次執行都留下紀錄。</li><li>申請人不得駁回自己的權限申請；法遵線任務僅限資料保護長（DPO）裁決。</li></ul></div></div>
                                 <div class="col-lg-6 col-md-6 mb-4">
                                     <div class="cap-card"><div class="icon-wrap"><i class="iconoir-key"></i></div>
                                         <h3>企業環境整合</h3><ul><li>支援 Kerberos／SPNEGO 登入與 LDAP 目錄群組綁定（含中文群組名稱）。</li><li>案件調閱：依識別、保全、收集、匯出四步處理，匯出附簽章清單與逐筆雜湊。</li><li>政策發布前先試算影響範圍，確認後才生效，每個版本都保留。</li></ul></div></div>
@@ -731,7 +731,7 @@
                                     <div class="limit-item"><div class="limit-index">1</div>
                                         <div><h3>竄改可被偵測，不是不可竄改</h3><p>雜湊鏈能證明資料被動過，但無法阻止擁有資料庫最高權限的人修改；要在物理上阻止，需加上儲存層的 Object Lock。</p></div></div>
                                     <div class="limit-item"><div class="limit-index">2</div>
-                                        <div><h3>不做內容擷取與實體辨識</h3><p>SAGA 治理的是分類結果，文件內容的解析與分類需由上游提供。</p></div></div>
+                                        <div><h3>SAGA 本身不解析文件內容</h3><p>分級建議需搭配 Insight 的實體辨識；未接 Insight 或辨識未完成時，系統標示為規則預設值並說明原因，不會標成 AI 建議。</p></div></div>
                                     <div class="limit-item"><div class="limit-index">3</div>
                                         <div><h3>不是通用流程引擎</h3><p>治理流程組裝的是既有的治理動作，資料搬運與一般業務流程不在範圍內。</p></div></div>
                                     <div class="limit-item"><div class="limit-index">4</div>
@@ -749,7 +749,7 @@
                             <p class="section-label">FAQ</p>
                             <h2 class="section-heading">常見問題</h2>
                             <div class="row"><div class="col-lg-10">
-                                    <div class="faq-item"><h3>SAGA 會讀取我們檔案裡的內容嗎？</h3><p>不會。SAGA 盤點 NAS 與檔案系統時只讀檔名、副檔名、大小與修改時間，不開啟檔案內容；文件內容的解析與分類需由上游提供。</p></div>
+                                    <div class="faq-item"><h3>SAGA 會讀取我們檔案裡的內容嗎？</h3><p>不會。SAGA 盤點 NAS 與檔案系統時只讀檔名、副檔名、大小與修改時間，不開啟檔案內容；文件內容的解析與分類需由上游提供。使用分級建議時，使用者貼上的內容或指定的 Insight 文件會送往 Insight 做實體辨識。</p></div>
                                     <div class="faq-item"><h3>SAGA 支援哪些資料來源？會影響來源系統嗎？</h3><p>SAGA 以唯讀方式收割 Oracle、SQL Server、MySQL 的元資料，不寫入來源系統；Oracle XE 與 SQL Server 2022 已實機驗證，映像內含兩者的驅動程式。</p></div>
                                     <div class="faq-item"><h3>SAGA 的稽核紀錄真的改不掉嗎？</h3><p>SAGA 的說法是竄改可被偵測。稽核紀錄是雜湊鏈，資料庫層擋下修改與刪除，驗證時逐筆重算；擁有資料庫最高權限的人仍可能動到資料，要物理上阻止需加上儲存層 Object Lock。</p></div>
                                     <div class="faq-item"><h3>SAGA 可以裝在地端或離線環境嗎？</h3><p>可以。SAGA 單機以 docker compose 部署，離線環境以映像包現場載入，不需連外；也提供 Helm chart 部署於叢集或公有雲台灣區域。</p></div>
@@ -765,7 +765,7 @@
                     <h2>想看這條稽核鏈跑在您的資料上？</h2>
                     <p>我們可以用展示站走一次完整流程，或就貴機構的一套來源系統規劃 POC。</p>
                     <a class="btn-cta" href="contact.html" data-toggle="modal" data-target="#myModal">預約產品簡報</a>
-                    <p class="nm-updated">最後更新：<time datetime="2026-10-30">2026-10-30</time></p>
+                    <p class="nm-updated">最後更新：<time datetime="2026-12-21">2026-12-21</time></p>
                 </div>
             </section>
 

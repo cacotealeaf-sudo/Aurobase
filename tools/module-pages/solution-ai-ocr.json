@@ -330,12 +330,9 @@
   },
   "platform": {
     "heading": "由哪些平台模組組成",
-    "text": "AI OCR 智慧文件辨識與 <a href=\"nexus-insight.html\">Insight</a> 同屬平台的知識能力，由文件辨識引擎、勾稽規則集與人工覆核流程組成。辨識後的文件如需分級、保存與稽核，可搭配 <a href=\"nexus-saga.html\">SAGA</a>；需要串進 AI 流程時，可搭配 <a href=\"nexus-forge.html\">Forge</a> 與 <a href=\"nexus-auro.html\">Auro</a>。",
+    "text": "AI OCR 智慧文件辨識與 <a href=\"nexus-insight.html\">Insight</a> 同屬平台的知識能力，以獨立的文件辨識引擎交付，由辨識引擎、勾稽規則集與人工覆核流程組成，不依賴平台其他元件即可運作；辨識結果以 JSON 回傳，並在處理完成時通知後端系統。",
     "related": [
-      "nexus-insight",
-      "nexus-saga",
-      "nexus-forge",
-      "nexus-auro"
+      "nexus-insight"
     ]
   },
   "deploy_intro": "以容器交付（可用 Podman 載入與執行），可部署於機房內或公有雲的台灣區域；文件類型、欄位定義、分流規則與既有系統介接依需求客製。",
@@ -343,7 +340,7 @@
     {
       "tag": "雲端",
       "title": "公有雲台灣區域",
-      "text": "以容器部署於公有雲的台灣區域（例如 Google Cloud 台灣區域）的虛擬機或 Kubernetes，資料留在台灣。"
+      "text": "以容器部署於公有雲的台灣區域（例如 Google Cloud 台灣區域）的虛擬機，資料留在台灣。"
     },
     {
       "tag": "地端",
@@ -441,8 +438,8 @@
       },
       {
         "value": "30／30",
-        "label": "字型竄改偵測",
-        "text": "植入字型竄改的欄位全數偵測，在 16 份真實報表上誤報 0。"
+        "label": "文字層竄改偵測",
+        "text": "植入竄改的 30 個數值欄位全數標出；16 份真實數位財報約 580 個欄位，誤報 0。"
       }
     ],
     "items": []

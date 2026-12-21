@@ -288,8 +288,7 @@
     "text": "正式部署時，SUADA 的 AI 呼叫經 <a href=\"nexus-forge.html\">Forge</a> 治理並留下稽核紀錄；通話事件以標準事件格式發出，可供其他系統訂閱。受監理產業的對外內容產製與審核，可搭配 <a href=\"nexus-mira.html\">MIRA</a>。",
     "related": [
       "nexus-forge",
-      "nexus-mira",
-      "nexus-cdp"
+      "nexus-mira"
     ]
   },
   "deploy_intro": "以容器交付，可部署於公有雲的台灣區域或企業自有機房；語音辨識引擎、電話系統介接、告知規則與評分表，依貴公司的通路與商品客製。",
