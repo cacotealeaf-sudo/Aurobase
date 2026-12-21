@@ -59,7 +59,7 @@ rows = [
  ('每次推論、知識庫查詢與工具呼叫寫入雜湊鏈稽核軌跡，證據包可離線驗證', '總則 高風險系統的紀錄；第四章 記錄輸入；第五章 可追溯', '<a href="nexus-forge.html">Forge</a>'),
  ('AI 任務可暫停交人審核、可緊急停止', '第二章 人員介入與安全關閉', '<a href="nexus-auro.html">Auro</a>'),
  ('資料分級、保存期限與 AI 使用溯源', '第三章 資料治理；第五章 資料來源', '<a href="nexus-saga.html">SAGA</a>'),
- ('源碼檢測、弱點掃描與 SBOM', '第四章 資安與 AI 資產追蹤', '<a href="nexus-scanner.html">Scanner</a>'),
+ ('源碼檢測、弱點掃描與 SBOM', '第四章 資安與 AI 資產追蹤', '<a href="nexus-scanner.html">VÖR</a>'),
  ('多個 AI 應用共用同一套平台與推論資源', '第六章 資源共享', '<a href="nexus.html#platform">AURO NEXUS</a>'),
  ('自有機房與公有雲台灣區域使用同一套平台，日後可搬移', '總則 停止委託時的遷移機制', '<a href="nexus.html#platform">AURO NEXUS</a>'),
 ]

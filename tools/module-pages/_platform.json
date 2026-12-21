@@ -24,7 +24,7 @@
   "summary": [
     [
       "是什麼",
-      "以治理底座串起 14 個模組的企業 AI 平台。"
+      "以治理底座串起 17 個模組的企業 AI 平台。"
     ],
     [
       "治理底座",
@@ -116,17 +116,20 @@
     },
     {
       "name": "現代化",
-      "text": "讀懂大型主機程式，產出可查證的規格書。",
+      "text": "讀懂大型主機程式，健檢資料庫現況，產出可查證的規格書與報告。",
       "modules": [
-        "nexus-lisa"
+        "nexus-lisa",
+        "nexus-theia"
       ]
     },
     {
       "name": "安全",
-      "text": "源碼檢測、弱點掃描與憑證治理。",
+      "text": "源碼檢測、弱點掃描、憑證治理、資料庫臨時權限與 IP 情資封鎖。",
       "modules": [
         "nexus-scanner",
-        "nexus-cardea"
+        "nexus-cardea",
+        "nexus-janus",
+        "nexus-aegis"
       ]
     }
   ],
@@ -184,12 +187,24 @@
         "nexus-lisa"
       ],
       [
+        "SQL Server 資料庫健檢、效能分析與季別比對",
+        "nexus-theia"
+      ],
+      [
         "源碼檢測、弱點掃描與 SBOM",
         "nexus-scanner"
       ],
       [
         "SSL 憑證管理與後量子密碼盤點",
         "nexus-cardea"
+      ],
+      [
+        "限時開通資料庫權限、到期回收並勾稽操作",
+        "nexus-janus"
+      ],
+      [
+        "依情資核准防火牆封鎖清單，並保留可驗證證據",
+        "nexus-aegis"
       ],
       [
         "把詢問錄音整理成警詢筆錄草稿並檢查程序",

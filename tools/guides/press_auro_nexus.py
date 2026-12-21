@@ -69,7 +69,7 @@ legs = [
     ('合規治理', '非結構化資料的分級、保存與稽核', [('SAGA', 'nexus-saga.html')]),
     ('生產力', '依範本產出提案書、報價單與週報', [('NEXUS AI-Office', 'nexus-ai-office.html')]),
     ('現代化', '讀懂大型主機程式，產出繁體中文規格書', [('LISA', 'nexus-lisa.html')]),
-    ('安全', '源碼檢測、弱點掃描與 SSL 憑證管理', [('Scanner', 'nexus-scanner.html'), ('Cardea', 'nexus-cardea.html')]),
+    ('安全', '源碼檢測、弱點掃描與 SSL 憑證管理', [('VÖR', 'nexus-scanner.html'), ('Cardea', 'nexus-cardea.html')]),
 ]
 module_table = ('    <table class="gd-table"><thead><tr><th>能力</th><th>做什麼</th><th>模組</th></tr></thead><tbody>'
                 + ''.join('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (n, t, '、'.join('<a href="%s">%s</a>' % (f, n) for n, f in ms))

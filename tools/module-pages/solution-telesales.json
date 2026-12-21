@@ -285,10 +285,11 @@
   },
   "platform": {
     "heading": "由哪些平台模組組成",
-    "text": "正式部署時，SUADA 的 AI 呼叫經 <a href=\"nexus-forge.html\">Forge</a> 治理並留下稽核紀錄；通話事件以標準事件格式發出，可供其他系統訂閱。受監理產業的對外內容產製與審核，可搭配 <a href=\"nexus-mira.html\">MIRA</a>。",
+    "text": "正式部署時，SUADA 的 AI 呼叫經 <a href=\"nexus-forge.html\">Forge</a> 治理並留下稽核紀錄；通話事件以標準事件格式發出，可供其他系統訂閱，例如介接 <a href=\"nexus-cdp.html\">AURA CDP</a>，把通話紀錄補進客戶旅程。受監理產業的對外內容產製與審核，可搭配 <a href=\"nexus-mira.html\">MIRA</a>。",
     "related": [
       "nexus-forge",
-      "nexus-mira"
+      "nexus-mira",
+      "nexus-cdp"
     ]
   },
   "deploy_intro": "以容器交付，可部署於公有雲的台灣區域或企業自有機房；語音辨識引擎、電話系統介接、告知規則與評分表，依貴公司的通路與商品客製。",
@@ -309,7 +310,7 @@
       "text": "依貴公司的電話系統、商品類型與內部規範，規劃語音介接、告知規則與評分表。"
     }
   ],
-  "limits_intro": "以下事項會在導入前，依貴機構的環境與需求逐項確認。",
+  "limits_intro": "以下是適用範圍，以及導入時依貴機構環境一併規劃的設定。",
   "limits": [
     {
       "title": "語音辨識與電話系統依案場整合",

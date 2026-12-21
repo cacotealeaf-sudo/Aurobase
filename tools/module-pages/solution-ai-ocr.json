@@ -330,9 +330,12 @@
   },
   "platform": {
     "heading": "由哪些平台模組組成",
-    "text": "AI OCR 智慧文件辨識與 <a href=\"nexus-insight.html\">Insight</a> 同屬平台的知識能力，以獨立的文件辨識引擎交付，由辨識引擎、勾稽規則集與人工覆核流程組成，不依賴平台其他元件即可運作；辨識結果以 JSON 回傳，並在處理完成時通知後端系統。",
+    "text": "AI OCR 智慧文件辨識與 <a href=\"nexus-insight.html\">Insight</a> 同屬平台的知識能力，以獨立的文件辨識引擎交付，由辨識引擎、勾稽規則集與人工覆核流程組成，不依賴平台其他元件即可運作。辨識結果以 JSON 或 CSV 提供，處理完成時通知後端系統，因此可介接 <a href=\"nexus-saga.html\">SAGA</a> 做分級、保存與稽核，或交由 <a href=\"nexus-forge.html\">Forge</a> 與 <a href=\"nexus-auro.html\">Auro</a> 串進 AI 流程。",
     "related": [
-      "nexus-insight"
+      "nexus-insight",
+      "nexus-saga",
+      "nexus-forge",
+      "nexus-auro"
     ]
   },
   "deploy_intro": "以容器交付（可用 Podman 載入與執行），可部署於機房內或公有雲的台灣區域；文件類型、欄位定義、分流規則與既有系統介接依需求客製。",
@@ -340,7 +343,7 @@
     {
       "tag": "雲端",
       "title": "公有雲台灣區域",
-      "text": "以容器部署於公有雲的台灣區域（例如 Google Cloud 台灣區域）的虛擬機，資料留在台灣。"
+      "text": "以容器部署於公有雲的台灣區域（例如 Google Cloud 台灣區域）的虛擬機或 Kubernetes，資料留在台灣。"
     },
     {
       "tag": "地端",
@@ -353,7 +356,7 @@
       "text": "依貴機構的文件種類建立欄位定義與分流規則，並與理賠、審查或授信等既有系統介接。"
     }
   ],
-  "limits_intro": "以下事項會在導入前，依貴機構的環境與需求逐項確認。",
+  "limits_intro": "以下是適用範圍，以及導入時依貴機構環境一併規劃的設定。",
   "limits": [
     {
       "title": "文件類型的自動分類依案場建置",
@@ -440,6 +443,11 @@
         "value": "30／30",
         "label": "文字層竄改偵測",
         "text": "植入竄改的 30 個數值欄位全數標出；16 份真實數位財報約 580 個欄位，誤報 0。"
+      },
+      {
+        "value": "0 筆",
+        "label": "字型一致性誤報",
+        "text": "字型與同頁其他數字不一致的欄位會標出送覆核；真實財報 16 份加表單 2 份共 883 個數值欄位，誤報 0。"
       }
     ],
     "items": []

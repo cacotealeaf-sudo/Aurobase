@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+  <head>
+    <title>SQL Server 健檢｜Theia 資料庫健檢報告、效能分析與季別比對</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Theia 是奧洛（Aurobase）的 SQL Server 健檢與資料庫顧問工作台：以唯讀帳號執行經審查的查詢範本，收集組態、備份、高可用、安全、生命週期與效能資料，依規則判定並區分「無法觀測」與「觀測不足」，季別比對變化，產出 Word 健檢報告；判斷與建議由顧問撰寫，全程不使用生成式 AI。">
+    <meta name="keywords" content="SQL Server 健檢,MSSQL 健檢,資料庫健檢,資料庫健檢報告,SQL Server 效能調校,Deadlock 分析,Blocking 分析,Query Store,執行計畫退化,索引分析,SQL Server 生命週期,SQL Server 延伸支援,AURO NEXUS">
+    <link rel="canonical" href="https://aurobase.com/nexus-theia.html">
+    <link rel="alternate" hreflang="zh-Hant-TW" href="https://aurobase.com/nexus-theia.html">
+    <meta property="og:title" content="SQL Server 健檢｜Theia 資料庫健檢報告、效能分析與季別比對">
+    <meta property="og:description" content="Theia 是奧洛（Aurobase）的 SQL Server 健檢與資料庫顧問工作台：以唯讀帳號執行經審查的查詢範本，收集組態、備份、高可用、安全、生命週期與效能資料，依規則判定並區分「無法觀測」與「觀測不足」，季別比對變化，產出 Word 健檢報告；判斷與建議由顧問撰寫，全程不使用生成式 AI。">
+    <meta property="og:url" content="https://aurobase.com/nexus-theia.html">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:site_name" content="奧洛 Aurobase">
+    <meta property="og:image" content="https://aurobase.com/images/og/default.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Theia SQL Server 資料庫健檢與顧問工作台｜報告上的「無異常」要先確定真的看過">
+    <meta property="article:modified_time" content="2026-12-21">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SQL Server 健檢｜Theia 資料庫健檢報告、效能分析與季別比對">
+    <meta name="twitter:description" content="Theia 是奧洛（Aurobase）的 SQL Server 健檢與資料庫顧問工作台：以唯讀帳號執行經審查的查詢範本，收集組態、備份、高可用、安全、生命週期與效能資料，依規則判定並區分「無法觀測」與「觀測不足」，季別比對變化，產出 Word 健檢報告；判斷與建議由顧問撰寫，全程不使用生成式 AI。">
+    <meta name="twitter:image" content="https://aurobase.com/images/og/default.jpg">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#3F4E5E">
+    <meta name="inquiry-source" content="Theia SQL Server 資料庫健檢與顧問工作台">
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://aurobase.com/nexus-theia.html#software",
+      "name": "Theia SQL Server 資料庫健檢與顧問工作台",
+      "alternateName": [
+        "Theia — SQL Server Health Check & Assessment Workbench",
+        "NEXUS Theia",
+        "AURO NEXUS Theia",
+        "THEIA = Telemetry, Health, Evidence, Insight & Assessment"
+      ],
+      "description": "Theia 是奧洛（Aurobase）的 SQL Server 健檢與資料庫顧問工作台：以唯讀帳號執行經審查的查詢範本，收集組態、備份、高可用、安全、生命週期與效能資料，依規則判定並區分「無法觀測」與「觀測不足」，季別比對變化，產出 Word 健檢報告；判斷與建議由顧問撰寫，全程不使用生成式 AI。",
+      "applicationCategory": "BusinessApplication",
+      "applicationSubCategory": "現代化",
+      "operatingSystem": "Linux（容器化部署）",
+      "inLanguage": "zh-Hant-TW",
+      "url": "https://aurobase.com/nexus-theia.html",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://aurobase.com/images/og/default.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "isPartOf": {
+        "@id": "https://aurobase.com/nexus.html#platform"
+      },
+      "publisher": {
+        "@id": "https://aurobase.com/#organization"
+      },
+      "audience": {
+        "@type": "BusinessAudience",
+        "audienceType": "資料庫管理與維運單位、資訊安全與稽核、資訊主管"
+      },
+      "keywords": "SQL Server 健檢, MSSQL 健檢, 資料庫健檢, 資料庫健檢報告, SQL Server 效能調校, Deadlock 分析, Blocking 分析, Query Store, 執行計畫退化, 索引分析, SQL Server 生命週期, SQL Server 延伸支援",
+      "dateModified": "2026-12-21",
+      "featureList": [
+        "唯讀查詢範本",
+        "能力偵測",
+        "收集器",
+        "規則判定與觀測狀態",
+        "效能分析",
+        "生命週期與季別比對",
+        "顧問工作台與報告"
+      ],
+      "isRelatedTo": [
+        {
+          "@id": "https://aurobase.com/nexus-lisa.html#software"
+        },
+        {
+          "@id": "https://aurobase.com/nexus-janus.html#software"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://aurobase.com/nexus-theia.html#webpage",
+      "url": "https://aurobase.com/nexus-theia.html",
+      "name": "SQL Server 健檢｜Theia 資料庫健檢報告、效能分析與季別比對",
+      "description": "Theia 是奧洛（Aurobase）的 SQL Server 健檢與資料庫顧問工作台：以唯讀帳號執行經審查的查詢範本，收集組態、備份、高可用、安全、生命週期與效能資料，依規則判定並區分「無法觀測」與「觀測不足」，季別比對變化，產出 Word 健檢報告；判斷與建議由顧問撰寫，全程不使用生成式 AI。",
+      "inLanguage": "zh-Hant-TW",
+      "dateModified": "2026-12-21",
+      "about": [
+        {
+          "@id": "https://aurobase.com/nexus-theia.html#software"
+        }
+      ],
+      "mainEntity": {
+        "@id": "https://aurobase.com/nexus-theia.html#software"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://aurobase.com/images/og/default.jpg",
+        "width": 1200,
+        "height": 630
+      },
+      "keywords": "SQL Server 健檢, MSSQL 健檢, 資料庫健檢, 資料庫健檢報告, SQL Server 效能調校, Deadlock 分析, Blocking 分析, Query Store, 執行計畫退化, 索引分析, SQL Server 生命週期, SQL Server 延伸支援",
+      "speakable": {
+        "@type": "SpeakableSpecification",
+        "cssSelector": [
+          "#what-is .define-answer",
+          ".nm-summary"
+        ]
+      },
+      "breadcrumb": {
+        "@id": "https://aurobase.com/nexus-theia.html#breadcrumb"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://aurobase.com/#website",
+        "name": "奧洛 Aurobase",
+        "url": "https://aurobase.com/"
+      },
+      "publisher": {
+        "@id": "https://aurobase.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://aurobase.com/nexus-theia.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://aurobase.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AURO NEXUS",
+          "item": "https://aurobase.com/nexus.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Theia",
+          "item": "https://aurobase.com/nexus-theia.html"
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://aurobase.com/#organization",
+      "name": "奧洛股份有限公司",
+      "alternateName": [
+        "奧洛 Aurobase",
+        "Aurobase",
+        "奧洛"
+      ],
+      "url": "https://aurobase.com/",
+      "logo": "https://aurobase.com/images/logo.svg",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "洲子街101號2樓",
+        "addressLocality": "內湖區",
+        "addressRegion": "台北市",
+        "postalCode": "114",
+        "addressCountry": "TW"
+      },
+      "telephone": "+886-2-5568-4688",
+      "email": "ad@aurocore.com",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "telephone": "+886-2-5568-4688",
+        "email": "ad@aurocore.com",
+        "areaServed": "TW",
+        "availableLanguage": [
+          "zh-Hant",
+          "en"
+        ]
+      },
+      "sameAs": [
+        "https://www.facebook.com/AurobaseTW/"
+      ],
+      "legalName": "奧洛股份有限公司",
+      "description": "奧洛（Aurobase）提供 AURO NEXUS AI 治理平台與產業解決方案（含 AI 智慧語伴），代理 HCL Discover、HCL Unica、Magnolia CMS 等行銷科技產品，並提供數位廣告投放、社群經營與客服中心服務。",
+      "areaServed": {
+        "@type": "Country",
+        "name": "台灣"
+      },
+      "brand": {
+        "@type": "Brand",
+        "name": "AURO NEXUS"
+      },
+      "knowsAbout": [
+        "AI 治理",
+        "生成式 AI",
+        "地端 AI",
+        "企業知識庫",
+        "客戶數據平台",
+        "行銷自動化",
+        "數位體驗分析",
+        "資料治理",
+        "資安弱點掃描",
+        "數位廣告投放",
+        "社群經營"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "健檢需要 sysadmin 權限嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。Theia 只執行 SELECT 查詢，並提供權限送審清單，逐支列出每個查詢範本需要的權限，以及權限不足時會略過或資料短少。未授權的項目在報告上標示為「無法觀測」。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "健檢會影響正式環境的效能嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "每支查詢範本標有成本等級，單支有逾時上限，整輪有時間預算，預算用盡即停止中、高成本的範本；也可透過停用開關立即停止收集。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以和上一季的健檢結果比較嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。Theia 依規則、資料庫與物件比對兩季的發現，標出新增、持續、改善、惡化與已解決，並列出期間內的組態、版本、登入與作業變更。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "報告內容是 AI 寫的嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不是。Theia 全程不使用生成式 AI；數據與判定狀態由工具整理，成因、建議與優先順序由顧問撰寫，報告照抄經審核的文字。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+    <link href="images/favicon.ico" rel="shortcut icon">
+    <!-- 字型：宙黑體 Zev Hei TC -->
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/inquiry-modal.css?v=e953bb1b">
+    <link rel="stylesheet" href="css/iconoir-subset.css">
+    <link rel="stylesheet" href="css/nexus-module.css?v=5e7eb06f">
+
+    <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-MB9RNG8');</script>
+      <link rel="stylesheet" href="css/site-nav.css?v=e9767617">
+      <link rel="stylesheet" href="css/scroll-fx.css?v=c9b190ef">
+  </head>
+  <body style="--m-deep:#3F4E5E;--m-bright:#5A6E84;--m-soft:#A3B5C9;--m-tint:#EDF1F5;--m-ink1:#0D1116;--m-ink2:#171E26">
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MB9RNG8"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<!-- ===== 浮動諮詢按鈕 + Modal ===== -->
+<div class="float-btn-wrapper">
+        <button type="button" class="qf-fab" data-toggle="modal" data-target="#myModal" aria-haspopup="dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>免費諮詢</span>
+        </button>
+</div>
+
+       <!-- Inquiry modal — two steps (js/inquiry-modal.js); submission by js/qform.js, which reads
+            #f01–#f04, #f06, #submitButton and every checked input[name="entry.1863307942"] -->
+       <div class="modal fade qf-modal" id="myModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="qfTitle">
+       <div class="modal-dialog modal-dialog-centered" role="document">
+       <div class="modal-content">
+
+         <div class="qf-head">
+           <div class="qf-eyebrow">// 免費諮詢 · 約 1 分鐘</div>
+           <h2 class="qf-title" id="qfTitle">告訴我們您的需求</h2>
+           <p class="qf-sub">由專人為您量身規劃最適合的解決方案</p>
+           <button type="button" class="qf-close" data-dismiss="modal" aria-label="關閉">
+             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>
+           </button>
+           <ol class="qf-progress" aria-label="填寫進度">
+             <li data-qf-dot="1" class="is-active">01 · 需求</li>
+             <li data-qf-dot="2">02 · 聯絡方式</li>
+           </ol>
+         </div>
+
+         <form id="pop-qform" novalidate>
+           <div class="modal-body">
+
+             <!-- Step 1: what they need (all optional) -->
+             <div class="qf-step" data-qf-step="1">
+               <fieldset class="qf-block">
+                 <legend class="qf-q">您想了解哪些服務？<small>可複選</small></legend>
+                 <div class="qf-chips">
+<!-- INQUIRY-CHIPS:BEGIN（由 tools/build-module-pages.py 依 _inquiry.json 產生）-->
+<div class="qf-chip"><input type="checkbox" id="f05-1" name="entry.1863307942" value="AURO NEXUS AI 治理平台" checked><label for="f05-1">AURO NEXUS AI 治理平台</label></div>
+<div class="qf-chip"><input type="checkbox" id="f05-2" name="entry.1863307942" value="AURA CDP 客戶數據平台"><label for="f05-2">AURA CDP 客戶數據平台</label></div>
+<div class="qf-chip"><input type="checkbox" id="f05-3" name="entry.1863307942" value="產業解決方案"><label for="f05-3">產業解決方案</label></div>
+<div class="qf-chip"><input type="checkbox" id="f05-4" name="entry.1863307942" value="AI 智慧語伴"><label for="f05-4">AI 智慧語伴</label></div>
+<div class="qf-chip"><input type="checkbox" id="f05-5" name="entry.1863307942" value="HCL Discover 數位體驗分析"><label for="f05-5">HCL Discover 數位體驗分析</label></div>
+<div class="qf-chip"><input type="checkbox" id="f05-6" name="entry.1863307942" value="HCL Unica 行銷自動化"><label for="f05-6">HCL Unica 行銷自動化</label></div>
+<div class="qf-chip"><input type="checkbox" id="f05-7" name="entry.1863307942" value="Magnolia CMS"><label for="f05-7">Magnolia CMS</label></div>
+<div class="qf-chip"><input type="checkbox" id="f05-8" name="entry.1863307942" value="廣告投放"><label for="f05-8">廣告投放</label></div>
+<div class="qf-chip"><input type="checkbox" id="f05-9" name="entry.1863307942" value="社群經營"><label for="f05-9">社群經營</label></div>
+<div class="qf-chip"><input type="checkbox" id="f05-10" name="entry.1863307942" value="其他"><label for="f05-10">其他 / 還不確定</label></div>
+<!-- INQUIRY-CHIPS:END -->
+</div>
+               </fieldset>
+               <div class="qf-block qf-field">
+                 <label for="f06">想先讓我們知道的事 <span class="qf-opt">選填</span></label>
+                 <textarea id="f06" class="qf-input" name="entry.48027589" maxlength="1000" placeholder="例如：想提升廣告轉換率、評估導入 CDP、預計上線時程…"></textarea>
+                 <span class="qf-count" data-qf-count aria-live="polite">0 / 1000</span>
+               </div>
+             </div>
+
+             <!-- Step 2: how to reach them -->
+             <div class="qf-step" data-qf-step="2" hidden>
+               <span class="qf-q">怎麼聯絡您？</span>
+               <div class="qf-fields">
+                 <div class="qf-field">
+                   <label for="f01">姓名 <span class="qf-req" aria-hidden="true">*</span></label>
+                   <input class="qf-input" type="text" id="f01" name="entry.162276222" autocomplete="name" placeholder="王小明" required aria-describedby="f01-msg">
+                   <span class="qf-msg" id="f01-msg" aria-live="polite"></span>
+                 </div>
+                 <div class="qf-field">
+                   <label for="f04">公司名稱 <span class="qf-opt">選填</span></label>
+                   <input class="qf-input" type="text" id="f04" name="entry.743695878" autocomplete="organization" placeholder="公司或品牌名稱">
+                 </div>
+                 <div class="qf-field">
+                   <label for="f02">Email <span class="qf-req" aria-hidden="true">*</span></label>
+                   <input class="qf-input" type="email" id="f02" name="entry.1357191828" autocomplete="email" inputmode="email" placeholder="name@company.com" required aria-describedby="f02-msg">
+                   <span class="qf-msg" id="f02-msg" aria-live="polite"></span>
+                 </div>
+                 <div class="qf-field">
+                   <label for="f03">聯絡電話 <span class="qf-opt">選填</span></label>
+                   <input class="qf-input" type="tel" id="f03" name="entry.1380546653" autocomplete="tel" inputmode="tel" placeholder="0912-345-678" aria-describedby="f03-msg">
+                   <span class="qf-msg" id="f03-msg" aria-live="polite"></span>
+                 </div>
+               </div>
+             </div>
+
+           </div>
+
+           <div class="qf-foot">
+             <span class="qf-note">送出即表示同意<a href="privacypolicy.html">隱私權政策</a></span>
+             <div class="qf-actions">
+               <button type="button" class="qf-btn qf-btn-ghost" data-qf-back hidden>上一步</button>
+               <button type="button" class="qf-btn qf-btn-primary" data-qf-next>下一步<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5"/></svg></button>
+               <button type="button" class="qf-btn qf-btn-primary" id="submitButton" hidden>送出</button>
+             </div>
+           </div>
+         </form>
+
+       </div>
+       </div>
+       </div>
+</div>
+
+    <div id="colorlib-page">
+        <a href="#" class="js-colorlib-nav-toggle colorlib-nav-toggle" aria-label="Toggle navigation menu"><i></i></a>
+        <aside id="colorlib-aside" role="complementary" class="js-fullheight">
+            <nav id="colorlib-main-menu" role="navigation">
+                <!-- SITE-NAV:BEGIN（由 tools/build-module-pages.py 依 _nav.json 產生）-->
+<a class="nav-logo" href="index.html"><img src="images/logo.svg" alt="AUROBASE 奧洛" width="185" height="40"></a><button type="button" class="nav-search-btn" aria-haspopup="dialog"><span aria-hidden="true">⌕</span> 搜尋產品與服務</button><script defer src="js/site-search.js"></script><script defer src="js/site-events.js"></script><ul><li class="has-sub active"><button type="button" class="nav-sub-toggle" aria-expanded="true" aria-controls="nav-sub-platform"><span class="nav-label">AI 治理平台</span><span class="nav-caret" aria-hidden="true"></span></button><ul class="nav-sub" id="nav-sub-platform"><li class="nav-all"><a href="nexus.html#platform">平台總覽</a></li><li class="nav-leg"><span class="nav-leg-name">治理與編排</span><div class="nav-leg-links"><a href="nexus-forge.html"><b>Forge</b><span>治理化 AI 閘道</span></a><a href="nexus-auro.html"><b>Auro</b><span>AI 任務編排</span></a></div></li><li class="nav-leg"><span class="nav-leg-name">客戶資料</span><div class="nav-leg-links"><a href="nexus-cdp.html"><b>AURA CDP</b><span>客戶數據平台</span></a><a href="nexus-abm.html"><b>ABM</b><span>企業客戶帳號經營</span></a></div></li><li class="nav-leg"><span class="nav-leg-name">知識與內容</span><div class="nav-leg-links"><a href="nexus-insight.html"><b>Insight</b><span>企業知識萃取與治理</span></a><a href="nexus-library.html"><b>Library</b><span>個人知識收藏空間</span></a><a href="nexus-mira.html"><b>MIRA</b><span>受監理產業內容產製與審核</span></a><a href="nexus-pulse.html"><b>Pulse</b><span>輿情訊號分析</span></a><a href="nexus-geo.html"><b>GEO</b><span>生成式搜尋能見度</span></a></div></li><li class="nav-leg"><span class="nav-leg-name">合規與安全</span><div class="nav-leg-links"><a href="nexus-saga.html"><b>SAGA</b><span>非結構化資料治理</span></a><a href="nexus-scanner.html"><b>VÖR</b><span>源碼檢測與弱點掃描</span></a><a href="nexus-cardea.html"><b>Cardea</b><span>SSL 憑證管理與機器身分治理</span></a><a href="nexus-janus.html"><b>Janus</b><span>資料庫臨時權限管理</span></a><a href="nexus-aegis.html"><b>Aegis</b><span>IP 情資封鎖清單管理</span></a></div></li><li class="nav-leg"><span class="nav-leg-name">生產力與現代化</span><div class="nav-leg-links"><a href="nexus-ai-office.html"><b>AI-Office</b><span>商業文件產製</span></a><a href="nexus-lisa.html"><b>LISA</b><span>主機程式現代化</span></a><a href="nexus-theia.html" aria-current="page"><b>Theia</b><span>SQL Server 資料庫健檢與顧問工作台</span></a></div></li></ul></li><li class="has-sub"><button type="button" class="nav-sub-toggle" aria-expanded="false" aria-controls="nav-sub-solutions"><span class="nav-label">產業解決方案</span><span class="nav-caret" aria-hidden="true"></span></button><ul class="nav-sub" id="nav-sub-solutions" hidden><li class="nav-all"><a href="nexus.html#solutions">全部方案</a></li><li class="nav-leg"><div class="nav-leg-links"><a href="solution-police-record.html"><b>AI 警詢筆錄</b><span>公部門</span></a><a href="solution-telesales.html"><b>電銷對話智能</b><span>金融保險</span></a><a href="ai-companion.html"><b>AI 智慧語伴</b><span>社福長照</span></a><a href="solution-ai-ocr.html"><b>AI OCR 文件辨識</b><span>跨產業</span></a><a href="solution-digital-trail.html"><b>數位軌跡整合</b><span>數位行銷</span></a></div></li></ul></li><li><a href="solution.html">代理產品</a></li><li><a href="marketing.html">數位行銷服務</a></li><li><a href="https://aurocore.com/" target="_blank" rel="noopener">客服中心<span class="nav-ext" aria-hidden="true">↗</span></a></li><li class="nav-pin"><a href="contact.html">聯絡我們</a></li></ul>
+<script>(function(){var m=window.matchMedia('(max-width: 991.98px)').matches;document.querySelectorAll('.nav-sub-toggle').forEach(function(b){var u=document.getElementById(b.getAttribute('aria-controls'));if(m){b.setAttribute('aria-expanded','false');u.hidden=true;}b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);u.hidden=!o;});});})();</script>
+<!-- SITE-NAV:END -->
+                <p class="social">
+                    <span><a href="https://www.facebook.com/AurobaseTW/" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16">
+                    <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"/>
+                    </svg> 粉絲專頁</a></span>
+                </p>
+            </nav>
+        </aside>
+
+        <div id="colorlib-main">
+
+<!-- ╔══ Theia — SQL Server 資料庫健檢與顧問工作台（由 tools/build-module-pages.py 產生，請改 JSON 不要直接改本檔）══╗ -->
+
+            <section class="nm-hero nm-section nm-dark">
+                <div class="container-fluid px-3 px-md-5">
+                    <nav class="nm-crumbs" aria-label="麵包屑"><ol>
+                        <li><a href="index.html">首頁</a></li>
+                        <li><a href="nexus.html">AURO NEXUS</a></li>
+                        <li><span aria-current="page">Theia</span></li>
+                    </ol></nav>
+                    <div class="row align-items-center">
+                        <div class="col-lg-7">
+                            <p class="nm-family">AURO NEXUS 產品家族 · <span lang="en">THEIA = Telemetry, Health, Evidence, Insight & Assessment</span></p>
+                            <h1 class="eyebrow">Theia｜SQL Server 健檢・效能分析・季別比對</h1>
+                            <p class="hero-slogan">報告上的「無異常」<br>要<em>先確定真的看過</em></p>
+                            <p class="hero-sub">資料庫健檢常見的難處是：查詢腳本各自維護、權限不足時資料靜默短少、報告上的「無異常」說不清是真的沒問題還是根本沒看到。Theia 把收集、比對與排版交給工具，判斷、歸因與簽核留給顧問。</p>
+                            <p class="hero-tagline">每個結論都指得回快照與觀測期間；看不到的，報告上就寫看不到。</p>
+                            <div class="hero-actions">
+                                <a href="contact.html" class="btn-nm-primary" data-toggle="modal" data-target="#myModal">預約產品簡報</a>
+                                <a href="#capabilities" class="btn-nm-outline">看核心能力</a>
+                            </div>
+                            <div class="nm-badges"><span class="nm-badge"><i class="iconoir-eye"></i> 唯讀收集</span><span class="nm-badge"><i class="iconoir-check-circle"></i> 規則判定</span><span class="nm-badge"><i class="iconoir-stats-up-square"></i> 季別比對</span><span class="nm-badge"><i class="iconoir-page"></i> Word 報告</span><span class="nm-badge"><i class="iconoir-lock"></i> 常值遮罩</span></div>
+                            <a class="nm-modes" href="#deploy" aria-label="部署方式：雲端、地端、客製"><span>雲端</span><span>地端</span><span>客製</span></a>
+                        </div>
+                        <div class="col-lg-5 mt-5 mt-lg-0">
+                            <aside class="nm-summary">
+                                <h2>重點摘要</h2>
+                                <dl><dt>是什麼</dt><dd>SQL Server 唯讀健檢：查詢範本收集、規則判定、季別比對與 Word 報告。</dd><dt>檢查面向</dt><dd>組態、tempdb、資料庫選項、檔案、備份、高可用、安全、作業、生命週期，以及 Top SQL、計畫退化、Blocking、Deadlock、索引與統計。</dd><dt>證據</dt><dd>每筆判定指回快照與觀測期間；快照附 SHA-256，可驗竄改；SQL 常值入庫前遮罩。</dd><dt>分工</dt><dd>工具不產生判斷句；成因、建議與優先順序由顧問在工作台撰寫並簽核。</dd><dt>所屬</dt><dd>AURO NEXUS 平台「現代化」能力，獨立運作，不使用生成式 AI。</dd></dl>
+                            </aside>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="what-is" class="nm-define nm-section">
+                <div class="container-fluid px-3 px-md-0">
+                    <div class="row justify-content-start">
+                        <div class="col-md-12">
+                            <p class="section-label">DEFINITION</p>
+                            <h2 class="section-heading">SQL Server 資料庫健檢該檢查什麼？</h2>
+                            <div class="row">
+                                <div class="col-lg-7 mb-4"><div class="define-answer"><p>兩類：<b>架構面</b>（組態、tempdb、資料庫選項、檔案成長、備份、高可用、安全設定、作業與版本生命週期）與<b>效能面</b>（Top SQL、執行計畫退化、Blocking、Deadlock、索引與統計）。關鍵是每項結論都要說得出觀測期間，以及有沒有真的讀到資料。</p><p><b>Theia</b> 是奧洛（Aurobase）AURO NEXUS 產品家族的 SQL Server 資料庫健檢與顧問工作台。它以唯讀帳號執行經審查的查詢範本，依規則判定並區分有發現、無異常、無法觀測與觀測不足，季別比對變化，產出 Word 健檢報告；判斷與建議由顧問撰寫，全程不使用生成式 AI。</p></div></div>
+                                <div class="col-lg-5 mb-4"><div class="audience"><h3>適合誰</h3><ul><li><b>資料庫管理與維運單位</b><span>要定期掌握多台 SQL Server 的組態、備份與效能狀況，並追蹤改善成效。</span></li><li><b>資訊安全與稽核</b><span>要確認健檢只讀不寫、所需權限有清單可審，報告內容可追溯到原始資料。</span></li><li><b>資訊主管</b><span>要依版本生命週期與健檢結果規劃升級與架構調整。</span></li></ul></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="nm-pain nm-section">
+                <div class="container-fluid px-3 px-md-0">
+                    <div class="row justify-content-start">
+                        <div class="col-md-12">
+                            <p class="section-label">THE PROBLEM</p>
+                            <h2 class="section-heading">資料庫健檢的老問題</h2>
+                            <div class="row">
+                                <div class="col-lg-4 col-md-6 mb-4">
+                                    <div class="pain-card"><div class="pain-number">01</div>
+                                        <h3>權限不足卻不報錯</h3><p>SQL Server 在權限不足時，部分系統檢視只回傳一部分資料而不報錯，健檢結果看似完整，其實少了一截。</p></div></div>
+                                <div class="col-lg-4 col-md-6 mb-4">
+                                    <div class="pain-card"><div class="pain-number">02</div>
+                                        <h3>「無異常」說不清楚</h3><p>沒收到資料、觀測期間太短、真的沒有問題，三種情況在報告上常寫成同一句「無異常」。</p></div></div>
+                                <div class="col-lg-4 col-md-6 mb-4">
+                                    <div class="pain-card"><div class="pain-number">03</div>
+                                        <h3>每季從頭再來</h3><p>上季的發現改善了沒、新冒出哪些問題、組態被誰改過，往往要靠人工逐項對照。</p></div></div>
+                            </div>
+                            <div class="pain-statement">Theia 先分清楚看得到與看不到，再下判定；每一筆發現都指得回原始快照，每一季都能和上一季比對。</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="capabilities" class="nm-cap nm-section">
+                <div class="container-fluid px-3 px-md-0">
+                    <div class="row justify-content-start">
+                        <div class="col-md-12">
+                            <p class="section-label">CAPABILITIES</p>
+                            <h2 class="section-heading">核心能力</h2>
+                            <div class="row">
+                                <div class="col-lg-4 col-md-6 mb-4">
+                                    <div class="cap-card"><div class="icon-wrap"><i class="iconoir-lock"></i></div>
+                                        <h3>唯讀查詢範本</h3><ul><li>30 支經審查的查詢範本，涵蓋能力偵測、架構組態與效能分析。</li><li>只允許單一 SELECT／WITH 查詢，載入時與每次執行前各檢查一次，拒絕資料異動、結構變更、EXEC 與多陳述式。</li><li>範本內容以雜湊登錄版本，內容變更必須升版。</li></ul></div></div>
+                                <div class="col-lg-4 col-md-6 mb-4">
+                                    <div class="cap-card"><div class="icon-wrap"><i class="iconoir-search"></i></div>
+                                        <h3>能力偵測</h3><ul><li>偵測版本、作業系統、Query Store 與 Extended Events 狀態，以及收集帳號在伺服器、各資料庫與 msdb 的<b>有效權限</b>。</li><li>條件不符的範本標示略過並附原因，而非執行失敗。</li><li><b>權限送審清單</b>：逐支範本比對「無權限、只授宣告權限、管理者」三種結果，找出宣告不足、過寬與靜默短少。</li></ul></div></div>
+                                <div class="col-lg-4 col-md-6 mb-4">
+                                    <div class="cap-card"><div class="icon-wrap"><i class="iconoir-server"></i></div>
+                                        <h3>收集器</h3><ul><li>單支範本逾時（上限 120 秒）、逾時後重新連線、錯誤隔離、時間預算與停用開關。</li><li>快照記錄範本版本、觀測期間與 SHA-256，可事後驗證是否遭竄改。</li><li>SQL 字串、數值與十六進位常值<b>入庫前遮罩</b>；死結報告只遮語句、保留結構，解析失敗整段不入庫。</li></ul></div></div>
+                                <div class="col-lg-6 col-md-6 mb-4">
+                                    <div class="cap-card"><div class="icon-wrap"><i class="iconoir-check-circle"></i></div>
+                                        <h3>規則判定與觀測狀態</h3><ul><li>57 條規則，以資料檔定義，不執行任意程式碼；門檻變更必須升版。</li><li>每條規則對每個對象給出四種狀態：<b>有發現、無異常、無法觀測、觀測不足</b>，並附原因與改善建議。</li><li>觀測期間未涵蓋整季時，報告不會寫出「本季無異常」。</li></ul></div></div>
+                                <div class="col-lg-6 col-md-6 mb-4">
+                                    <div class="cap-card"><div class="icon-wrap"><i class="iconoir-stats-report"></i></div>
+                                        <h3>效能分析</h3><ul><li>Top SQL：優先使用 Query Store，未啟用時改用計畫快取。</li><li>執行計畫退化、Deadlock 依參與物件歸併、Blocking 歸併到鏈頭。</li><li>重複與重疊索引、未使用索引、缺漏索引、碎片與統計資訊。</li></ul></div></div>
+                                <div class="col-lg-6 col-md-6 mb-4">
+                                    <div class="cap-card"><div class="icon-wrap"><i class="iconoir-hourglass"></i></div>
+                                        <h3>生命週期與季別比對</h3><ul><li>SQL Server 與作業系統延伸支援到期，分三個時間帶提示，並檢查 Service Pack 層級。</li><li>季別比對：新增、持續（惡化、持平、改善）、已解決、本季無法判斷。</li><li>相鄰快照逐列比對組態、版本、CPU、記憶體、資料庫選項、登入、服務、作業與叢集節點的變更。</li></ul></div></div>
+                                <div class="col-lg-6 col-md-6 mb-4">
+                                    <div class="cap-card"><div class="icon-wrap"><i class="iconoir-group"></i></div>
+                                        <h3>顧問工作台與報告</h3><ul><li>九個工作頁：標的管理、收集狀態、能力盤點、發現審核、顧問判斷、報告、處置追蹤、規則與範本、趨勢。</li><li>兩份 Word 報告：整體架構與規劃建議、重要應用系統資料庫健檢；顧問文字照抄，工具不產生判斷句。</li><li>措施前後比較與歸因紀錄；報告雜湊入庫，簽核前再驗；所有操作寫入工作台紀錄。</li></ul></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="nm-evidence nm-section">
+                <div class="container-fluid px-3 px-md-0">
+                    <div class="row justify-content-start">
+                        <div class="col-md-12">
+                            <p class="section-label">MEASURED</p>
+                            <h2 class="section-heading">以真實資料庫重現的情境</h2>
+                            <p class="section-intro">以下情境在 SQL Server 2017、2019、2022 測試環境中實際製造後，由 Theia 收集與判定。</p>
+                            <div class="nm-metrics"></div>
+                            <div class="nm-proofs"><div class="nm-proof"><h3>製造死結</h3><p>兩條連線製造真實死結，Theia 從 system_health 取得死結報告，依參與物件歸併，語句常值已遮罩。</p></div><div class="nm-proof"><h3>製造阻塞與計畫退化</h3><p>真實阻塞找出鏈頭與閒置未提交的交易；停用索引迫使執行計畫改變後，由 Query Store 資料判定為計畫退化。</p></div><div class="nm-proof"><h3>兩次收集之間變更組態</h3><p>在兩次收集之間修改組態、新增登入、開啟 AUTO_SHRINK，季別比對與變更紀錄分別標出已解決、新增與變更項目。</p></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="nm-compare nm-section">
+                <div class="container-fluid px-3 px-md-0">
+                    <div class="row justify-content-start">
+                        <div class="col-md-12">
+                            <p class="section-label">COMPARISON</p>
+                            <h2 class="section-heading">人工健檢與 Theia 的差異</h2>
+                            <div class="nm-table-wrap"><table class="nm-table nm-table-compare">
+                                <thead><tr><th scope="col"></th><th scope="col">人工腳本健檢</th><th scope="col" class=is-us>Theia</th></tr></thead>
+                                <tbody><tr><th scope="row">查詢腳本</th><td data-label="人工腳本健檢">各自維護、版本不明</td><td data-label="Theia" class=is-us>30 支經審查的唯讀範本，以雜湊登錄版本</td></tr><tr><th scope="row">權限不足</th><td data-label="人工腳本健檢">資料靜默短少</td><td data-label="Theia" class=is-us>權限送審清單逐支列出，未授權項目標示無法觀測</td></tr><tr><th scope="row">判定結果</th><td data-label="人工腳本健檢">只有有問題或沒問題</td><td data-label="Theia" class=is-us>有發現、無異常、無法觀測、觀測不足四種狀態</td></tr><tr><th scope="row">季別比對</th><td data-label="人工腳本健檢">人工對照兩份報告</td><td data-label="Theia" class=is-us>新增、持續、改善、惡化、已解決自動比出</td></tr><tr><th scope="row">報告</th><td data-label="人工腳本健檢">手動排版</td><td data-label="Theia" class=is-us>Word 報告由工具排版，判斷由顧問撰寫並簽核</td></tr></tbody></table></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="nm-diff nm-section nm-dark">
+                <div class="container-fluid px-3 px-md-5">
+                    <div class="row justify-content-start">
+                        <div class="col-md-12">
+                            <p class="section-label">WHAT'S DIFFERENT</p>
+                            <h2 class="section-heading">差異點</h2>
+                            <div class="row">
+                                <div class="col-lg-4 col-md-6 mb-4">
+                                    <div class="diff-card"><i class="iconoir-eye diff-icon"></i>
+                                        <h3>分得清看不到與沒問題</h3><p>「無法觀測」「觀測不足」與「無異常」分開判定；報告端另有禁句檢查，擋下沒有依據的「全部正常」。</p></div></div>
+                                <div class="col-lg-4 col-md-6 mb-4">
+                                    <div class="diff-card"><i class="iconoir-shield-check diff-icon"></i>
+                                        <h3>只讀，而且讀得到多少說得清</h3><p>查詢守衛只放行 SELECT；權限送審清單逐支列出所需權限與權限不足時的實際結果，送審有依據。</p></div></div>
+                                <div class="col-lg-4 col-md-6 mb-4">
+                                    <div class="diff-card"><i class="iconoir-user-badge-check diff-icon"></i>
+                                        <h3>判斷留給顧問</h3><p>全程不使用生成式 AI。成因、建議與優先順序由顧問撰寫，報告只照抄經審核的文字。</p></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="nm-platform nm-section">
+                <div class="container-fluid px-3 px-md-0">
+                    <div class="row justify-content-start">
+                        <div class="col-md-12">
+                            <p class="section-label">ON THE PLATFORM</p>
+                            <h2 class="section-heading">在 AURO NEXUS 平台上的位置</h2>
+                            <div class="platform-text">Theia 屬於平台的<b>現代化</b>能力：先取得資料庫現況的可信證據，再據以規劃組態調整、效能改善與版本升級。Theia 為自含設計，不依賴平台其他模組，可單獨導入；全程不使用生成式 AI。同為讀懂既有系統的現代化能力，還有分析大型主機程式的 <a href="nexus-lisa.html">LISA</a>；資料庫權限的臨時開通與回收，則由 <a href="nexus-janus.html">Janus</a> 管理。</div>
+                            <div class="nm-links"><a class="nm-link" href="nexus-lisa.html"><b>LISA</b><span>主機程式現代化</span></a><a class="nm-link" href="nexus-janus.html"><b>Janus</b><span>資料庫臨時權限管理</span></a><a class="nm-link" href="nexus.html#platform"><b>AURO NEXUS</b><span>平台總覽與全部模組</span></a></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="deploy" class="nm-deploy nm-section">
+                <div class="container-fluid px-3 px-md-0">
+                    <div class="row justify-content-start">
+                        <div class="col-md-12">
+                            <p class="section-label">DEPLOYMENT</p>
+                            <h2 class="section-heading">部署：可雲、可地、可客製</h2>
+                            <p class="section-intro">以容器交付，同一套系統可以放在公有雲的台灣區域、企業自有機房或私有雲；流程、規則與既有系統的介接，可依貴機構需求客製。</p>
+                            <div class="row">
+                                <div class="col-lg-4 col-md-6 mb-4">
+                                    <div class="deploy-card"><span class="deploy-tag">雲端</span>
+                                        <h3>雲端虛擬機</h3><p>受檢資料庫位於雲端時，收集器與工作台可部署於可連線至受檢資料庫的虛擬機，以唯讀帳號收集。</p></div></div>
+                                <div class="col-lg-4 col-md-6 mb-4">
+                                    <div class="deploy-card"><span class="deploy-tag">地端</span>
+                                        <h3>自有機房</h3><p>收集器、工作台與快照庫部署於企業自有機房，快照庫使用 SQL Server；工作台支援 OIDC 單一登入與角色權限。</p></div></div>
+                                <div class="col-lg-4 col-md-6 mb-4">
+                                    <div class="deploy-card"><span class="deploy-tag">客製</span>
+                                        <h3>不部署收集器也能做</h3><p>無法安裝收集器時，可產出 SSMS／sqlcmd 可執行的查詢腳本，由貴機構人員執行後匯入；遮罩在匯入時進行。</p></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="nm-limits nm-section">
+                <div class="container-fluid px-3 px-md-0">
+                    <div class="row justify-content-start">
+                        <div class="col-md-12">
+                            <p class="section-label">BEFORE YOU START</p>
+                            <h2 class="section-heading">導入前提</h2>
+                            <p class="section-intro">以下是適用範圍，以及導入時依貴機構環境一併規劃的設定。</p>
+                            <div class="row"><div class="col-lg-10">
+                                    <div class="limit-item"><div class="limit-index">1</div>
+                                        <div><h3>支援版本</h3><p>支援 SQL Server 2017、2019、2022。</p></div></div>
+                                    <div class="limit-item"><div class="limit-index">2</div>
+                                        <div><h3>部分分析搭配事先設定</h3><p>Blocked process report 搭配門檻設定與 Extended Events 工作階段；Agent 作業檢查搭配對應的 msdb 權限。未設定的項目在報告上標示為無法觀測。</p></div></div>
+                                    <div class="limit-item"><div class="limit-index">3</div>
+                                        <div><h3>累計型指標依觀測期間判定</h3><p>等候統計、Top SQL 與未使用索引等規則依累計的觀測期間判定；資料庫重新啟動後的初期標示為觀測不足。</p></div></div>
+                                    <div class="limit-item"><div class="limit-index">4</div>
+                                        <div><h3>規則門檻依工作負載設定</h3><p>門檻以資料檔定義並有版本，由顧問依貴機構的工作負載設定；生命週期日期表於每季報告前對照 Microsoft 官方產品生命週期更新。</p></div></div>
+                                    <div class="limit-item"><div class="limit-index">5</div>
+                                        <div><h3>手動腳本路徑</h3><p>以腳本代替收集器時，匯入前核對範本版本雜湊，不符即拒絕；腳本原始輸出留在貴機構環境內，匯入後銷毀。</p></div></div>
+                            </div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="nm-faq nm-section">
+                <div class="container-fluid px-3 px-md-0">
+                    <div class="row justify-content-start">
+                        <div class="col-md-12">
+                            <p class="section-label">FAQ</p>
+                            <h2 class="section-heading">常見問題</h2>
+                            <div class="row"><div class="col-lg-10">
+                                    <div class="faq-item"><h3>健檢需要 sysadmin 權限嗎？</h3><p>不需要。Theia 只執行 SELECT 查詢，並提供權限送審清單，逐支列出每個查詢範本需要的權限，以及權限不足時會略過或資料短少。未授權的項目在報告上標示為「無法觀測」。</p></div>
+                                    <div class="faq-item"><h3>健檢會影響正式環境的效能嗎？</h3><p>每支查詢範本標有成本等級，單支有逾時上限，整輪有時間預算，預算用盡即停止中、高成本的範本；也可透過停用開關立即停止收集。</p></div>
+                                    <div class="faq-item"><h3>可以和上一季的健檢結果比較嗎？</h3><p>可以。Theia 依規則、資料庫與物件比對兩季的發現，標出新增、持續、改善、惡化與已解決，並列出期間內的組態、版本、登入與作業變更。</p></div>
+                                    <div class="faq-item"><h3>報告內容是 AI 寫的嗎？</h3><p>不是。Theia 全程不使用生成式 AI；數據與判定狀態由工具整理，成因、建議與優先順序由顧問撰寫，報告照抄經審核的文字。</p></div>
+                            </div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="nm-cta">
+                <div class="container">
+                    <h2>先看看貴機構的資料庫能被看到多少</h2>
+                    <p>從一個 instance 開始，Theia 會列出可收集的範本、需要補授的權限，以及目前無法觀測的項目。</p>
+                    <a class="btn-cta" href="contact.html" data-toggle="modal" data-target="#myModal">預約產品簡報</a>
+                    <p class="nm-updated">最後更新：<time datetime="2026-12-21">2026-12-21</time></p>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer id="footer-sec" class="ftco-footer ftco-bg-dark ftco-section">
+                <div class="container px-md-4">
+                    <div class="footer-legal text-center">
+                        <div class="container">
+                            <div class="row justify-content-center">
+                                <div class="copyright" style="color:#a9a9a9">
+                                    Copyright &copy; 2026 奧洛股份有限公司, All Rights Reserved. | <span class="ft-nw">台北市內湖區洲子街101號2樓</span> | <a class="ft-nw" href="tel:+886-2-5568-4688">+886-2-5568-4688</a> | <a class="ft-nw" href="mailto:ad@aurocore.com">ad@aurocore.com</a> | <a href="about.html">關於奧洛</a> | <a href="security.html">資安與資料處理</a> | <a href="blog.html">新聞中心</a> | <a href="privacypolicy.html">隱私權政策</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+            <!-- END Footer -->
+
+        </div><!-- END COLORLIB-MAIN -->
+    </div><!-- END COLORLIB-PAGE -->
+
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/external-link-warning.js" defer></script>
+    <script src="js/sweetalert2-11.26.25.all.min.js"></script>
+    <script src="js/main_optimized.js" defer></script>
+    <script src="js/form-validator.js" defer></script>
+    <script src="js/rate-limiter.js" defer></script>
+    <script src="js/inquiry-modal.js" defer></script>
+    <script src="js/qform.js" defer></script>
+
+    <script>
+    $(function(){
+        $('a[href="#capabilities"], a[href="#deploy"]').on('click', function(e){
+            e.preventDefault();
+            $('html, body').animate({ scrollTop: $($(this).attr('href')).offset().top - 50 }, 600);
+        });
+    });
+    </script>
+  </body>
+</html>

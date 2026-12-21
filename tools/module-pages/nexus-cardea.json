@@ -77,7 +77,7 @@
     ],
     [
       "所屬",
-      "AURO NEXUS 平台「安全」能力，與 <a href=\"nexus-scanner.html\">Scanner</a> 互補。"
+      "AURO NEXUS 平台「安全」能力，與 <a href=\"nexus-scanner.html\">VÖR</a> 互補。"
     ]
   ],
   "pain": {
@@ -187,7 +187,7 @@
   },
   "platform": {
     "heading": "在 AURO NEXUS 平台上的位置",
-    "text": "Cardea 屬於平台的<b>安全</b>能力：<a href=\"nexus-forge.html\">Forge</a> 治理 AI「做了什麼」，Cardea 治理機器「是誰」；<a href=\"nexus-scanner.html\">Scanner</a> 找出程式與服務的弱點，Cardea 確保憑證與金鑰受控。Cardea 全程不使用生成式 AI。",
+    "text": "Cardea 屬於平台的<b>安全</b>能力：<a href=\"nexus-forge.html\">Forge</a> 治理 AI「做了什麼」，Cardea 治理機器「是誰」；<a href=\"nexus-scanner.html\">VÖR</a> 找出程式與服務的弱點，Cardea 確保憑證與金鑰受控。Cardea 全程不使用生成式 AI。",
     "related": [
       "nexus-scanner",
       "nexus-forge"
@@ -210,7 +210,7 @@
       "text": "依貴機構的設備與 CA 調整簽發與部署方式；預警可接 ServiceNow、Jira 或 Webhook。"
     }
   ],
-  "limits_intro": "以下事項會在導入前，依貴機構的環境與需求逐項確認。",
+  "limits_intro": "以下是適用範圍，以及導入時依貴機構環境一併規劃的設定。",
   "limits": [
     {
       "title": "部署目標依設備逐一驗證",
