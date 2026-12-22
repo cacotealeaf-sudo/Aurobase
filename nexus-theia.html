@@ -217,7 +217,7 @@
           "name": "健檢需要 sysadmin 權限嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不需要。Theia 只執行 SELECT 查詢，並提供權限送審清單，逐支列出每個查詢範本需要的權限，以及權限不足時會略過或資料短少。未授權的項目在報告上標示為「無法觀測」。"
+            "text": "不需要。Theia 只執行 SELECT 查詢，並提供權限送審清單，逐支列出每個查詢範本需要的權限。未授權的項目在報告上標示為「無法觀測」。"
           }
         },
         {
@@ -500,7 +500,7 @@
                         <div class="col-md-12">
                             <p class="section-label">MEASURED</p>
                             <h2 class="section-heading">以真實資料庫重現的情境</h2>
-                            <p class="section-intro">以下情境在 SQL Server 2017、2019、2022 測試環境中實際製造後，由 Theia 收集與判定。</p>
+                            <p class="section-intro">以下情境在 SQL Server 2017、2019、2022 上實際重現，由 Theia 收集與判定。</p>
                             <div class="nm-metrics"></div>
                             <div class="nm-proofs"><div class="nm-proof"><h3>製造死結</h3><p>兩條連線製造真實死結，Theia 從 system_health 取得死結報告，依參與物件歸併，語句常值已遮罩。</p></div><div class="nm-proof"><h3>製造阻塞與計畫退化</h3><p>真實阻塞找出鏈頭與閒置未提交的交易；停用索引迫使執行計畫改變後，由 Query Store 資料判定為計畫退化。</p></div><div class="nm-proof"><h3>兩次收集之間變更組態</h3><p>在兩次收集之間修改組態、新增登入、開啟 AUTO_SHRINK，季別比對與變更紀錄分別標出已解決、新增與變更項目。</p></div></div>
                         </div>
@@ -593,7 +593,7 @@
                                     <div class="limit-item"><div class="limit-index">2</div>
                                         <div><h3>部分分析搭配事先設定</h3><p>Blocked process report 搭配門檻設定與 Extended Events 工作階段；Agent 作業檢查搭配對應的 msdb 權限。未設定的項目在報告上標示為無法觀測。</p></div></div>
                                     <div class="limit-item"><div class="limit-index">3</div>
-                                        <div><h3>累計型指標依觀測期間判定</h3><p>等候統計、Top SQL 與未使用索引等規則依累計的觀測期間判定；資料庫重新啟動後的初期標示為觀測不足。</p></div></div>
+                                        <div><h3>累計型指標依觀測期間判定</h3><p>等候統計、Top SQL 與未使用索引等規則依累計的觀測期間判定，報告會標示觀測期間。</p></div></div>
                                     <div class="limit-item"><div class="limit-index">4</div>
                                         <div><h3>規則門檻依工作負載設定</h3><p>門檻以資料檔定義並有版本，由顧問依貴機構的工作負載設定；生命週期日期表於每季報告前對照 Microsoft 官方產品生命週期更新。</p></div></div>
                                     <div class="limit-item"><div class="limit-index">5</div>
@@ -611,7 +611,7 @@
                             <p class="section-label">FAQ</p>
                             <h2 class="section-heading">常見問題</h2>
                             <div class="row"><div class="col-lg-10">
-                                    <div class="faq-item"><h3>健檢需要 sysadmin 權限嗎？</h3><p>不需要。Theia 只執行 SELECT 查詢，並提供權限送審清單，逐支列出每個查詢範本需要的權限，以及權限不足時會略過或資料短少。未授權的項目在報告上標示為「無法觀測」。</p></div>
+                                    <div class="faq-item"><h3>健檢需要 sysadmin 權限嗎？</h3><p>不需要。Theia 只執行 SELECT 查詢，並提供權限送審清單，逐支列出每個查詢範本需要的權限。未授權的項目在報告上標示為「無法觀測」。</p></div>
                                     <div class="faq-item"><h3>健檢會影響正式環境的效能嗎？</h3><p>每支查詢範本標有成本等級，單支有逾時上限，整輪有時間預算，預算用盡即停止中、高成本的範本；也可透過停用開關立即停止收集。</p></div>
                                     <div class="faq-item"><h3>可以和上一季的健檢結果比較嗎？</h3><p>可以。Theia 依規則、資料庫與物件比對兩季的發現，標出新增、持續、改善、惡化與已解決，並列出期間內的組態、版本、登入與作業變更。</p></div>
                                     <div class="faq-item"><h3>報告內容是 AI 寫的嗎？</h3><p>不是。Theia 全程不使用生成式 AI；數據與判定狀態由工具整理，成因、建議與優先順序由顧問撰寫，報告照抄經審核的文字。</p></div>
@@ -624,7 +624,7 @@
             <section class="nm-cta">
                 <div class="container">
                     <h2>先看看貴機構的資料庫能被看到多少</h2>
-                    <p>從一個 instance 開始，Theia 會列出可收集的範本、需要補授的權限，以及目前無法觀測的項目。</p>
+                    <p>從一個 instance 開始，Theia 會列出可收集的範本，以及各項檢查需要的權限。</p>
                     <a class="btn-cta" href="contact.html" data-toggle="modal" data-target="#myModal">預約產品簡報</a>
                     <p class="nm-updated">最後更新：<time datetime="2026-12-21">2026-12-21</time></p>
                 </div>

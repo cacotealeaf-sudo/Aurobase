@@ -62,7 +62,7 @@ Google、Meta、LINE（廣告投放）、HCL Software（HCL Discover、HCL Unica
 <!-- MODULES:BEGIN（由 tools/build-module-pages.py 產生）-->
 ## AURO NEXUS 產品一覽
 
-AURO NEXUS 是奧洛（Aurobase）推出的AI 治理平台，讓企業在自有環境裡導入生成式 AI，並保留可稽核的證據。平台以 Forge 為治理底座：各模組的 AI 呼叫都經 Forge 做權限與政策檢查、送往經核准的模型（可限定地端），並寫入雜湊鏈稽核軌跡。其上是 AI 編排、客戶資料、知識、內容與行銷智能、合規治理、生產力、現代化與安全等能力，共 14 個模組，可依需求分階段導入。
+AURO NEXUS 是奧洛（Aurobase）推出的AI 治理平台，讓企業在自有環境裡導入生成式 AI，並保留可稽核的證據。平台以 Forge 為治理底座：各模組的 AI 呼叫都經 Forge 做權限與政策檢查、送往經核准的模型（可限定地端），並寫入雜湊鏈稽核軌跡。其上是 AI 編排、客戶資料、知識、內容與行銷智能、合規治理、生產力、現代化與安全等能力，共 17 個模組，可依需求分階段導入。
 
 平台總覽：[AURO NEXUS](nexus.html)
 

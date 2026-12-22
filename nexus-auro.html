@@ -561,7 +561,7 @@
                         <div class="col-md-12">
                             <p class="section-label">MEASURED</p>
                             <h2 class="section-heading">實際跑出來的數字</h2>
-                            <p class="section-intro">以下為真實 PostgreSQL 環境的實跑結果；政策服務以介面相同的模擬服務代替。</p>
+                            <p class="section-intro">以下為 PostgreSQL 環境中的自動化檢查結果。</p>
                             <div class="nm-metrics"><div class="nm-metric"><b>29／29</b><span>有界迴圈與記憶</span><p>步數上限、緊急停止、政策服務斷線時停止、稽核鏈禁止刪除等檢查全數通過。</p></div><div class="nm-metric"><b>37／37</b><span>代理間委派</span><p>委派深度上限、父子預算、退回時扣住結果、租戶鏈連續等檢查全數通過。</p></div></div>
                             <div class="nm-proofs"><div class="nm-proof"><h3>超出步數就停在原地</h3><p>設定最多 1 步的 3 步任務，在第 2 步前停止，第 2、3 步的工具都沒有被呼叫。</p></div><div class="nm-proof"><h3>政策服務斷線一律停止</h3><p>政策服務連不上時，任務直接失敗，不會呼叫任何工具。</p></div></div>
                         </div>

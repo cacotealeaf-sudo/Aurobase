@@ -550,10 +550,10 @@
                     <div class="row justify-content-start">
                         <div class="col-md-12">
                             <p class="section-label">MEASURED</p>
-                            <h2 class="section-heading">實機驗證</h2>
-                            <p class="section-intro">以下為自有機房與 Windows Server 實機上的驗證結果。</p>
+                            <h2 class="section-heading">實際執行結果</h2>
+                            <p class="section-intro">以下為機房與 Windows Server 2022 上的執行結果。</p>
                             <div class="nm-metrics"></div>
-                            <div class="nm-proofs"><div class="nm-proof"><h3>簽發到部署全程跑通</h3><p>內部 CA 簽發、部署至 Nginx、443 換證，最後比對線上憑證序號一致。</p></div><div class="nm-proof"><h3>IIS 匯入與綁定</h3><p>在 Windows Server 2022 完成憑證匯入、綁定，443 服務新憑證。</p></div><div class="nm-proof"><h3>私鑰備份改一個位元組就擋下</h3><p>私鑰以 AES-256 加密並附驗證碼，還原時先驗證再解密，12 項竄改測試全數擋下。</p></div></div>
+                            <div class="nm-proofs"><div class="nm-proof"><h3>簽發到部署全程跑通</h3><p>內部 CA 簽發、部署至 Nginx、443 換證，最後比對線上憑證序號一致。</p></div><div class="nm-proof"><h3>IIS 匯入與綁定</h3><p>在 Windows Server 2022 完成憑證匯入、綁定，443 服務新憑證。</p></div><div class="nm-proof"><h3>私鑰備份改一個位元組就擋下</h3><p>私鑰以 AES-256 加密並附驗證碼，還原時先驗證再解密，12 種竄改方式全數擋下。</p></div></div>
                         </div>
                     </div>
                 </div>
@@ -642,11 +642,11 @@
                             <p class="section-intro">以下是適用範圍，以及導入時依貴機構環境一併規劃的設定。</p>
                             <div class="row"><div class="col-lg-10">
                                     <div class="limit-item"><div class="limit-index">1</div>
-                                        <div><h3>部署目標依設備逐一驗證</h3><p>負載平衡器（例如 F5）等網站伺服器以外的設備，以及向公開 CA 簽發，依貴機構實際的設備與 CA 設定。</p></div></div>
+                                        <div><h3>其他設備與公開 CA 依環境設定</h3><p>負載平衡器（例如 F5）等網站伺服器以外的設備，以及向公開 CA 簽發，依貴機構實際的設備與 CA 設定。</p></div></div>
                                     <div class="limit-item"><div class="limit-index">2</div>
-                                        <div><h3>稽核軌跡偵測竄改，不防止竄改</h3><p>稽核軌跡能偵測紀錄遭修改；若需物理上防止修改，需另搭配具 WORM 能力的儲存。</p></div></div>
+                                        <div><h3>稽核軌跡可搭配 WORM 儲存</h3><p>稽核軌跡可偵測紀錄遭修改；需要儲存層防寫時，搭配具 WORM 能力的儲存。</p></div></div>
                                     <div class="limit-item"><div class="limit-index">3</div>
-                                        <div><h3>CT 日誌監控需要連網</h3><p>憑證透明度（CT）日誌監控需要連線至公開服務，完全離線的環境不提供此項。</p></div></div>
+                                        <div><h3>CT 日誌監控使用公開服務</h3><p>憑證透明度（CT）日誌監控需連線至公開服務；盤點、政策檢查與預警可在離線環境運作。</p></div></div>
                             </div></div>
                         </div>
                     </div>

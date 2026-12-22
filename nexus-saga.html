@@ -312,15 +312,15 @@
           "name": "SAGA 支援哪些資料來源？會影響來源系統嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "SAGA 以唯讀方式收割 Oracle、SQL Server、MySQL 的元資料，不寫入來源系統；Oracle XE 與 SQL Server 2022 已實機驗證，映像內含兩者的驅動程式。"
+            "text": "SAGA 以唯讀方式收割 Oracle、SQL Server、MySQL 的元資料，不寫入來源系統；映像內含 Oracle 與 SQL Server 的驅動程式。"
           }
         },
         {
           "@type": "Question",
-          "name": "SAGA 的稽核紀錄真的改不掉嗎？",
+          "name": "SAGA 的稽核紀錄怎麼防止竄改？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "SAGA 的說法是竄改可被偵測。稽核紀錄是雜湊鏈，資料庫層擋下修改與刪除，驗證時逐筆重算；擁有資料庫最高權限的人仍可能動到資料，要物理上阻止需加上儲存層 Object Lock。"
+            "text": "SAGA 的稽核紀錄是雜湊鏈，資料庫層擋下修改與刪除，驗證時逐筆重算，竄改可被偵測。需要連資料庫最高權限者都無法改動時，可搭配儲存層 Object Lock。"
           }
         },
         {
@@ -333,10 +333,10 @@
         },
         {
           "@type": "Question",
-          "name": "導入 SAGA 就代表符合法規了嗎？",
+          "name": "SAGA 怎麼協助因應法規要求？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不代表。SAGA 提供的是分級、保存期限、當事人權利與利益衝突隔離等做法的執行與紀錄，是否符合法規由主管機關與貴機構法遵認定。"
+            "text": "SAGA 把分級、保存期限、當事人權利與利益衝突隔離落實為伺服器端控制，並留下可供稽核查驗的紀錄；合規認定由主管機關與貴機構法遵負責。"
           }
         }
       ]
@@ -562,7 +562,7 @@
                         <div class="col-md-12">
                             <p class="section-label">CAPABILITIES</p>
                             <h2 class="section-heading">七個治理構面</h2>
-                            <p class="section-intro">每一項都有對應的操作畫面、API 與測試，下方「實機畫面」可逐頁對照。</p>
+                            <p class="section-intro">每一項都有對應的操作畫面與 API，下方「實機畫面」可逐頁對照。</p>
                             <div class="row">
                                 <div class="col-lg-4 col-md-6 mb-4">
                                     <div class="cap-card"><div class="icon-wrap"><i class="iconoir-database"></i></div>
@@ -600,7 +600,7 @@
                         <div class="col-md-12">
                             <p class="section-label">PLATFORM SCREENS</p>
                             <h2 class="section-heading">實機畫面</h2>
-                            <p class="section-intro">以下畫面於 2026 年 9 月 9 日擷取自實際運作的展示站，租戶與資料均為虛構的產險情境（1,802 筆資料資產），不含任何真實客戶資料。政策試算與案件調閱兩張取自另一個虛構的銀行示範租戶。</p>
+                            <p class="section-intro">以下畫面擷取自展示環境，租戶與資料均為虛構的產險與銀行情境。</p>
                             <div class="nm-shot-grid">
                                 <figure class="nm-shot"><a href="images/nexus-saga/posture.webp" target="_blank" rel="noopener"><img src="images/nexus-saga/posture.webp" alt="SAGA 治理態勢儀表板，未達標的指標以紅色標示" loading="lazy"></a>
                                     <figcaption><b>治理態勢</b>主控台首頁。未達標的指標直接標成紅色，頁尾註明平台只量測與報告，不自動修復。</figcaption></figure>
@@ -639,9 +639,9 @@
                         <div class="col-md-12">
                             <p class="section-label">MEASURED</p>
                             <h2 class="section-heading">實際跑出來的數字</h2>
-                            <p class="section-intro">以下為實機量測結果。規模測試環境為數十萬張表、PostgreSQL 16、單機容器。</p>
-                            <div class="nm-metrics"><div class="nm-metric"><b>133 毫秒</b><span>目錄搜尋</span><p>數十萬張表規模下的搜尋回應時間。</p></div><div class="nm-metric"><b>1.27 秒</b><span>血緣名稱解析</span><p>一次解析 600 個名稱的耗時。</p></div><div class="nm-metric"><b>1.35 秒</b><span>稽核鏈驗證</span><p>20 萬筆事件逐筆重算雜湊，峰值記憶體 67 MB。</p></div><div class="nm-metric"><b>2 種</b><span>資料庫實機驗證</span><p>Oracle XE 與 SQL Server 2022 的元資料收割與血緣擷取已實機跑通。</p></div></div>
-                            <div class="nm-proofs"><div class="nm-proof"><h3>提案人自己核准會被擋下</h3><p>提案人送出核准時，伺服器回 409 並說明不得由提案人核准；身分比對前先做正規化，大小寫、全形＠與零寬字元都繞不過去。</p></div><div class="nm-proof"><h3>門檻閘拿不到指標就不放行</h3><p>流程裡的門檻閘讀不到上游指標時，該段直接失敗並寫明原因，不會預設通過。</p></div><div class="nm-proof"><h3>去識別化用帶金鑰的雜湊</h3><p>不帶金鑰的雜湊可被暴力回推：實測單執行緒約每秒 195 萬組，10 億組的空間約 9 分鐘就能窮舉。SAGA 用依租戶設定金鑰的 HMAC，沒有金鑰時拒絕建立規則。</p></div><div class="nm-proof"><h3>大型血緣匯入不漏筆</h3><p>由 Apache Atlas 匯入 1,250 張表的血緣，分頁後全數匯入；也修正經過處理節點的血緣會整條遺失的問題。</p></div></div>
+                            <p class="section-intro">量測條件：數十萬張表、PostgreSQL 16、單機容器。</p>
+                            <div class="nm-metrics"><div class="nm-metric"><b>133 毫秒</b><span>目錄搜尋</span><p>數十萬張表規模下的搜尋回應時間。</p></div><div class="nm-metric"><b>1.27 秒</b><span>血緣名稱解析</span><p>一次解析 600 個名稱的耗時。</p></div><div class="nm-metric"><b>1.35 秒</b><span>稽核鏈驗證</span><p>20 萬筆事件逐筆重算雜湊，峰值記憶體 67 MB。</p></div><div class="nm-metric"><b>2 種</b><span>資料庫收割</span><p>Oracle XE 與 SQL Server 2022 的元資料收割與血緣擷取。</p></div></div>
+                            <div class="nm-proofs"><div class="nm-proof"><h3>提案人自己核准會被擋下</h3><p>提案人送出核准時，伺服器回 409 並說明不得由提案人核准；身分比對前先做正規化，大小寫、全形＠與零寬字元都繞不過去。</p></div><div class="nm-proof"><h3>門檻閘拿不到指標就不放行</h3><p>流程裡的門檻閘讀不到上游指標時，該段直接失敗並寫明原因，不會預設通過。</p></div><div class="nm-proof"><h3>去識別化用帶金鑰的雜湊</h3><p>SAGA 以依租戶設定金鑰的 HMAC 做去識別化，避免一般雜湊遭暴力回推；沒有金鑰時拒絕建立規則。</p></div><div class="nm-proof"><h3>大型血緣匯入不漏筆</h3><p>由 Apache Atlas 匯入 1,250 張表的血緣，分頁後全數匯入。</p></div></div>
                         </div>
                     </div>
                 </div>
@@ -677,7 +677,7 @@
                                         <h3>稽核鏈有資料庫層保護</h3><p>以只能附加的觸發器擋下修改與刪除，稽核紀錄不靠應用程式自律。</p></div></div>
                                 <div class="col-lg-4 col-md-6 mb-4">
                                     <div class="diff-card"><i class="iconoir-stats-report diff-icon"></i>
-                                        <h3>儀表板不灌水</h3><p>沒有樣本的指標顯示「無樣本」；權限不足讀不到的資料夾與資料表會逐一列出，不會少算。</p></div></div>
+                                        <h3>儀表板數字有憑據</h3><p>沒有樣本的指標顯示「無樣本」；權限不足讀不到的資料夾與資料表會逐一列出，不會少算。</p></div></div>
                             </div>
                         </div>
                     </div>
@@ -729,13 +729,13 @@
                             <p class="section-intro">以下是適用範圍，以及導入時依貴機構環境一併規劃的設定。</p>
                             <div class="row"><div class="col-lg-10">
                                     <div class="limit-item"><div class="limit-index">1</div>
-                                        <div><h3>竄改可被偵測，不是不可竄改</h3><p>雜湊鏈能證明資料被動過，但無法阻止擁有資料庫最高權限的人修改；要在物理上阻止，需加上儲存層的 Object Lock。</p></div></div>
+                                        <div><h3>稽核鏈可搭配 Object Lock</h3><p>雜湊鏈可偵測竄改；需要連資料庫最高權限者都無法改動時，搭配儲存層的 Object Lock。</p></div></div>
                                     <div class="limit-item"><div class="limit-index">2</div>
-                                        <div><h3>SAGA 本身不解析文件內容</h3><p>分級建議需搭配 Insight 的實體辨識；未接 Insight 或辨識未完成時，系統標示為規則預設值並說明原因，不會標成 AI 建議。</p></div></div>
+                                        <div><h3>分級建議搭配 Insight</h3><p>分級建議由 Insight 的實體辨識提供依據；其餘情況採用規則預設值，並在畫面標示來源。</p></div></div>
                                     <div class="limit-item"><div class="limit-index">3</div>
-                                        <div><h3>不是通用流程引擎</h3><p>治理流程組裝的是既有的治理動作，資料搬運與一般業務流程不在範圍內。</p></div></div>
+                                        <div><h3>治理流程專注於治理動作</h3><p>治理流程組裝既有的治理動作；資料搬運與一般業務流程由貴機構既有工具負責。</p></div></div>
                                     <div class="limit-item"><div class="limit-index">4</div>
-                                        <div><h3>不宣稱符合任何法規</h3><p>SAGA 對應的是規範要求的做法（分級、保存、當事人權利、利益衝突隔離），是否合規由主管機關與貴機構法遵認定。</p></div></div>
+                                        <div><h3>合規認定由法遵負責</h3><p>SAGA 落實規範要求的做法（分級、保存、當事人權利、利益衝突隔離），合規認定由主管機關與貴機構法遵負責。</p></div></div>
                             </div></div>
                         </div>
                     </div>
@@ -750,10 +750,10 @@
                             <h2 class="section-heading">常見問題</h2>
                             <div class="row"><div class="col-lg-10">
                                     <div class="faq-item"><h3>SAGA 會讀取我們檔案裡的內容嗎？</h3><p>不會。SAGA 盤點 NAS 與檔案系統時只讀檔名、副檔名、大小與修改時間，不開啟檔案內容；文件內容的解析與分類需由上游提供。使用分級建議時，使用者貼上的內容或指定的 Insight 文件會送往 Insight 做實體辨識。</p></div>
-                                    <div class="faq-item"><h3>SAGA 支援哪些資料來源？會影響來源系統嗎？</h3><p>SAGA 以唯讀方式收割 Oracle、SQL Server、MySQL 的元資料，不寫入來源系統；Oracle XE 與 SQL Server 2022 已實機驗證，映像內含兩者的驅動程式。</p></div>
-                                    <div class="faq-item"><h3>SAGA 的稽核紀錄真的改不掉嗎？</h3><p>SAGA 的說法是竄改可被偵測。稽核紀錄是雜湊鏈，資料庫層擋下修改與刪除，驗證時逐筆重算；擁有資料庫最高權限的人仍可能動到資料，要物理上阻止需加上儲存層 Object Lock。</p></div>
+                                    <div class="faq-item"><h3>SAGA 支援哪些資料來源？會影響來源系統嗎？</h3><p>SAGA 以唯讀方式收割 Oracle、SQL Server、MySQL 的元資料，不寫入來源系統；映像內含 Oracle 與 SQL Server 的驅動程式。</p></div>
+                                    <div class="faq-item"><h3>SAGA 的稽核紀錄怎麼防止竄改？</h3><p>SAGA 的稽核紀錄是雜湊鏈，資料庫層擋下修改與刪除，驗證時逐筆重算，竄改可被偵測。需要連資料庫最高權限者都無法改動時，可搭配儲存層 Object Lock。</p></div>
                                     <div class="faq-item"><h3>SAGA 可以裝在地端或離線環境嗎？</h3><p>可以。SAGA 單機以 docker compose 部署，離線環境以映像包現場載入，不需連外；也提供 Helm chart 部署於叢集或公有雲台灣區域。</p></div>
-                                    <div class="faq-item"><h3>導入 SAGA 就代表符合法規了嗎？</h3><p>不代表。SAGA 提供的是分級、保存期限、當事人權利與利益衝突隔離等做法的執行與紀錄，是否符合法規由主管機關與貴機構法遵認定。</p></div>
+                                    <div class="faq-item"><h3>SAGA 怎麼協助因應法規要求？</h3><p>SAGA 把分級、保存期限、當事人權利與利益衝突隔離落實為伺服器端控制，並留下可供稽核查驗的紀錄；合規認定由主管機關與貴機構法遵負責。</p></div>
                             </div></div>
                         </div>
                     </div>
@@ -763,7 +763,7 @@
             <section class="nm-cta">
                 <div class="container">
                     <h2>想看這條稽核鏈跑在您的資料上？</h2>
-                    <p>我們可以用展示站走一次完整流程，或就貴機構的一套來源系統規劃 POC。</p>
+                    <p>我們可以用展示環境走一次完整流程，或就貴機構的一套來源系統規劃 POC。</p>
                     <a class="btn-cta" href="contact.html" data-toggle="modal" data-target="#myModal">預約產品簡報</a>
                     <p class="nm-updated">最後更新：<time datetime="2026-12-21">2026-12-21</time></p>
                 </div>

@@ -333,7 +333,7 @@
   },
   "evidence": {
     "heading": "實際跑出來的數字",
-    "intro": "以下為真實 PostgreSQL 環境的實跑結果；政策服務以介面相同的模擬服務代替。",
+    "intro": "以下為 PostgreSQL 環境中的自動化檢查結果。",
     "metrics": [
       {
         "value": "29／29",

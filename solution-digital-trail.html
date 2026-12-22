@@ -267,7 +267,7 @@
           "name": "AURA Connect 支援哪些行為資料來源？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "讀取 HCL Discover 記錄的網站與 App 行為軌跡檔案，欄位順序可以設定；其他來源依導入專案評估。"
+            "text": "讀取 HCL Discover 記錄的網站與 App 行為軌跡檔案，欄位順序可以設定；其他來源依導入專案介接。"
           }
         },
         {
@@ -280,10 +280,10 @@
         },
         {
           "@type": "Question",
-          "name": "AURA Connect 會把不同裝置的行為合併到同一人嗎？",
+          "name": "AURA Connect 怎麼處理登入前與跨裝置的行為？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不會。只在同一裝置登入後回溯登入前的匿名行為，不做跨裝置推測；跨裝置的身分整合需搭配 AURA CDP。"
+            "text": "AURA Connect 在使用者登入後，回溯同一裝置登入前的匿名行為；跨裝置的身分整合搭配 AURA CDP 的身分解析。"
           }
         },
         {
@@ -652,9 +652,9 @@
                                     <div class="limit-item"><div class="limit-index">1</div>
                                         <div><h3>行銷活動由既有系統執行</h3><p>AURA Connect 負責整理與交付行為資料、提供標籤查詢；行銷活動的設定與發送由貴公司既有的行銷系統負責。</p></div></div>
                                     <div class="limit-item"><div class="limit-index">2</div>
-                                        <div><h3>不做跨裝置身分推測</h3><p>身分回溯只在同一裝置內進行；跨裝置的身分整合需搭配 AURA CDP 的身分解析。</p></div></div>
+                                        <div><h3>跨裝置整合搭配 AURA CDP</h3><p>AURA Connect 在同一裝置內回溯身分；跨裝置的身分整合搭配 AURA CDP 的身分解析。</p></div></div>
                                     <div class="limit-item"><div class="limit-index">3</div>
-                                        <div><h3>標籤每日批次更新</h3><p>標籤每晚批次計算，查詢 API 回傳的是前一日的結果。</p></div></div>
+                                        <div><h3>標籤每日批次更新</h3><p>標籤每晚批次計算，查詢 API 提供前一日的結果。</p></div></div>
                             </div></div>
                         </div>
                     </div>
@@ -668,9 +668,9 @@
                             <p class="section-label">FAQ</p>
                             <h2 class="section-heading">常見問題</h2>
                             <div class="row"><div class="col-lg-10">
-                                    <div class="faq-item"><h3>AURA Connect 支援哪些行為資料來源？</h3><p>讀取 HCL Discover 記錄的網站與 App 行為軌跡檔案，欄位順序可以設定；其他來源依導入專案評估。</p></div>
+                                    <div class="faq-item"><h3>AURA Connect 支援哪些行為資料來源？</h3><p>讀取 HCL Discover 記錄的網站與 App 行為軌跡檔案，欄位順序可以設定；其他來源依導入專案介接。</p></div>
                                     <div class="faq-item"><h3>AURA Connect 怎麼確保交付的資料正確？</h3><p>AURA Connect 每一批交付前都做筆數勾稽，對不上就不交付；檔案以 SFTP 金鑰傳輸，檔案傳完才上架，下游不會讀到不完整的檔案。</p></div>
-                                    <div class="faq-item"><h3>AURA Connect 會把不同裝置的行為合併到同一人嗎？</h3><p>不會。只在同一裝置登入後回溯登入前的匿名行為，不做跨裝置推測；跨裝置的身分整合需搭配 AURA CDP。</p></div>
+                                    <div class="faq-item"><h3>AURA Connect 怎麼處理登入前與跨裝置的行為？</h3><p>AURA Connect 在使用者登入後，回溯同一裝置登入前的匿名行為；跨裝置的身分整合搭配 AURA CDP 的身分解析。</p></div>
                                     <div class="faq-item"><h3>AURA Connect 可以裝在自己的機房嗎？</h3><p>可以。可安裝在企業自有機房的單一虛擬機並離線安裝，也可以 Helm chart 部署於公有雲台灣區域的 Kubernetes。</p></div>
                             </div></div>
                         </div>

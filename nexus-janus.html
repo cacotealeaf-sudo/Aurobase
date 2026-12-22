@@ -514,8 +514,8 @@
                     <div class="row justify-content-start">
                         <div class="col-md-12">
                             <p class="section-label">MEASURED</p>
-                            <h2 class="section-heading">測試依據</h2>
-                            <p class="section-intro">以下項目以 SQL Server 2022 與 Keycloak 的實際執行個體進行整合測試，非模擬資料庫。</p>
+                            <h2 class="section-heading">實際執行結果</h2>
+                            <p class="section-intro">以下為 SQL Server 2022 與 Keycloak 上的執行結果。</p>
                             <div class="nm-metrics"></div>
                             <div class="nm-proofs"><div class="nm-proof"><h3>開通、查詢、回收全程</h3><p>以臨時帳號實際連線查詢，回收時中斷連線並移除權限；使用者留著未提交的交易時，回收仍能完成。</p></div><div class="nm-proof"><h3>勾稽四分類</h3><p>經網頁與排程的實際路徑匯入 SQL Server Audit 紀錄，範圍內、超出核准範圍、生效時段外、無申請單四類都正確分出。</p></div><div class="nm-proof"><h3>稽核鏈竄改偵測</h3><p>直接修改稽核表會被觸發器擋下；停用觸發器後改寫中間一筆，驗證時指出該筆斷鏈。</p></div><div class="nm-proof"><h3>OIDC 單一簽入</h3><p>以 Keycloak 走完登入、PKCE、群組與角色對應、登出；遭竄改的回呼請求被拒。</p></div></div>
                         </div>
@@ -619,7 +619,7 @@
                                     <div class="limit-item"><div class="limit-index">6</div>
                                         <div><h3>通知經 SMTP 寄送</h3><p>電子郵件通知經貴機構的郵件伺服器寄送，依其轉送與寄件人規則設定。</p></div></div>
                                     <div class="limit-item"><div class="limit-index">7</div>
-                                        <div><h3>稽核鏈可驗出任何修改</h3><p>稽核紀錄遭修改時，驗證會指出斷鏈位置；需要儲存層防寫時，可搭配具 WORM 能力的儲存。</p></div></div>
+                                        <div><h3>稽核鏈可搭配 WORM 儲存</h3><p>稽核紀錄遭竄改時，驗證會指出斷鏈位置；需要儲存層防寫時，可搭配具 WORM 能力的儲存。</p></div></div>
                             </div></div>
                         </div>
                     </div>
