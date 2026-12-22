@@ -81,7 +81,7 @@
     ],
     [
       "組成",
-      "正式部署時由 <a href=\"nexus-forge.html\">Forge</a> 治理 AI 呼叫，加上對話引擎、話術庫與品質稽核元件。"
+      "由 <a href=\"nexus-forge.html\">Forge</a> 治理 AI 呼叫，加上對話引擎、話術庫與品質稽核元件。"
     ]
   ],
   "definition": {
@@ -285,7 +285,7 @@
   },
   "platform": {
     "heading": "由哪些平台模組組成",
-    "text": "正式部署時，SUADA 的 AI 呼叫經 <a href=\"nexus-forge.html\">Forge</a> 治理並留下稽核紀錄；通話事件以標準事件格式發出，可供其他系統訂閱，例如介接 <a href=\"nexus-cdp.html\">AURA CDP</a>，把通話紀錄補進客戶旅程。受監理產業的對外內容產製與審核，可搭配 <a href=\"nexus-mira.html\">MIRA</a>。",
+    "text": "SUADA 的 AI 呼叫經 <a href=\"nexus-forge.html\">Forge</a> 治理並留下稽核紀錄；通話事件以標準事件格式發出，可供其他系統訂閱，例如介接 <a href=\"nexus-cdp.html\">AURA CDP</a>，把通話紀錄補進客戶旅程。受監理產業的對外內容產製與審核，可搭配 <a href=\"nexus-mira.html\">MIRA</a>。",
     "related": [
       "nexus-forge",
       "nexus-mira",
@@ -359,7 +359,7 @@
   ],
   "shots": {
     "heading": "實機畫面",
-    "intro": "以下畫面擷取自展示環境，人物與通話內容皆為虛構；畫面上的提示由規則引擎產生。",
+    "intro": "以下畫面擷取自展示環境，人物與通話內容皆為虛構。",
     "items": [
       {
         "src": "images/solution-telesales/redcard.webp",

@@ -210,13 +210,13 @@
   "shots": {
     "heading": "實機畫面",
     "intro": "以下畫面擷取自展示環境，租戶與資料均為虛構的產險與銀行情境。",
-    "note": "稽核鏈筆數在各張圖上不完全相同，因為每一次讀取敏感資料本身就是一筆稽核事件，截圖的動作也會讓鏈變長。點圖可開啟原尺寸畫面。",
+    "note": "點圖可開啟原尺寸畫面。",
     "items": [
       {
         "src": "images/nexus-saga/posture.webp",
         "alt": "SAGA 治理態勢儀表板，未達標的指標以紅色標示",
         "title": "治理態勢",
-        "caption": "主控台首頁。未達標的指標直接標成紅色，頁尾註明平台只量測與報告，不自動修復。"
+        "caption": "主控台首頁。各項治理指標集中呈現，未達標的直接標成紅色。"
       },
       {
         "src": "images/nexus-saga/worm.webp",
@@ -252,13 +252,13 @@
         "src": "images/nexus-saga/dataquality.webp",
         "alt": "SAGA 資料品質規則與計分卡",
         "title": "資料品質",
-        "caption": "規則沒過就顯示沒過，計分卡如實列出良好、中等與不佳的數量。"
+        "caption": "逐條列出品質規則的結果，計分卡統計良好、中等與不佳的數量。"
       },
       {
         "src": "images/nexus-saga/pipelines.webp",
         "alt": "SAGA 治理流程畫布",
         "title": "治理流程",
-        "caption": "「月度治理例行」流程：血緣擷取、品質檢核、門檻閘、稽核里程碑。資料搬運不在這裡做。"
+        "caption": "「月度治理例行」流程：血緣擷取、品質檢核、門檻閘、稽核里程碑。"
       },
       {
         "src": "images/nexus-saga/provenance.webp",
@@ -270,7 +270,7 @@
         "src": "images/nexus-saga/program.webp",
         "alt": "SAGA 治理計畫量測儀表板",
         "title": "治理計畫量測",
-        "caption": "跨模組的治理指標彙整，每次量測都寫入稽核紀錄；沒有樣本的指標顯示「無樣本」，不算成滿分。"
+        "caption": "跨模組的治理指標彙整，每次量測都寫入稽核紀錄。"
       },
       {
         "src": "images/nexus-saga/policy-dryrun.webp",

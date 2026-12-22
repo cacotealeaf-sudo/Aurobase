@@ -502,7 +502,7 @@
                             <h2 class="section-heading">以真實資料庫重現的情境</h2>
                             <p class="section-intro">以下情境在 SQL Server 2017、2019、2022 上實際重現，由 Theia 收集與判定。</p>
                             <div class="nm-metrics"></div>
-                            <div class="nm-proofs"><div class="nm-proof"><h3>製造死結</h3><p>兩條連線製造真實死結，Theia 從 system_health 取得死結報告，依參與物件歸併，語句常值已遮罩。</p></div><div class="nm-proof"><h3>製造阻塞與計畫退化</h3><p>真實阻塞找出鏈頭與閒置未提交的交易；停用索引迫使執行計畫改變後，由 Query Store 資料判定為計畫退化。</p></div><div class="nm-proof"><h3>兩次收集之間變更組態</h3><p>在兩次收集之間修改組態、新增登入、開啟 AUTO_SHRINK，季別比對與變更紀錄分別標出已解決、新增與變更項目。</p></div></div>
+                            <div class="nm-proofs"><div class="nm-proof"><h3>死結判定</h3><p>兩條連線互鎖形成死結，Theia 從 system_health 取得死結報告，依參與物件歸併，語句常值已遮罩。</p></div><div class="nm-proof"><h3>阻塞與計畫退化</h3><p>真實阻塞找出鏈頭與閒置未提交的交易；停用索引迫使執行計畫改變後，由 Query Store 資料判定為計畫退化。</p></div><div class="nm-proof"><h3>兩次收集之間變更組態</h3><p>在兩次收集之間修改組態、新增登入、開啟 AUTO_SHRINK，季別比對與變更紀錄分別標出已解決、新增與變更項目。</p></div></div>
                         </div>
                     </div>
                 </div>

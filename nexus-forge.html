@@ -549,7 +549,7 @@
                             <div class="row">
                                 <div class="col-lg-4 col-md-6 mb-4">
                                     <div class="cap-card"><div class="icon-wrap"><i class="iconoir-network"></i></div>
-                                        <h3>多模型路由</h3><ul><li>支援地端 <b>Ollama</b>、<b>OpenAI 相容服務</b>（如 vLLM）與 <b>Anthropic</b>。</li><li>依成本、延遲或兩者平衡排序；多模型可設為備援或共識模式（預設關閉）。</li><li>可設定為<b>只使用地端模型</b>。</li><li>平台內建模型排除清單：被排除的模型無法登錄、無法呼叫（含嵌入模型），每次拒絕都寫入決策紀錄與稽核帳；排除清單無法讀取時一律拒絕。</li><li>模型可限定只供指定模組呼叫；其他模組、人員或偽造身分的請求一律拒絕並留下紀錄。</li></ul></div></div>
+                                        <h3>多模型路由</h3><ul><li>支援地端 <b>Ollama</b>、<b>OpenAI 相容服務</b>（如 vLLM）與 <b>Anthropic</b>。</li><li>依成本、延遲或兩者平衡排序；多模型可依需求設為備援或共識模式。</li><li>可設定為<b>只使用地端模型</b>。</li><li>平台內建模型排除清單：被排除的模型無法登錄、無法呼叫（含嵌入模型），每次拒絕都寫入決策紀錄與稽核帳；排除清單無法讀取時一律拒絕。</li><li>模型可限定只供指定模組呼叫；其他模組、人員或偽造身分的請求一律拒絕並留下紀錄。</li></ul></div></div>
                                 <div class="col-lg-4 col-md-6 mb-4">
                                     <div class="cap-card"><div class="icon-wrap"><i class="iconoir-lock"></i></div>
                                         <h3>依資料敏感度路由</h3><ul><li>提示中含身分證字號、電話、電子郵件或密鑰時，自動提高敏感等級，只能送往地端模型；送雲端會被拒絕並留下紀錄。</li><li>呼叫端宣告的敏感等級只能往上調，不能往下降。</li><li>模型的回覆也經政策檢查；串流回覆先收齊再檢查，不合規即改為遮蔽。</li></ul></div></div>

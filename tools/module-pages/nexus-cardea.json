@@ -328,7 +328,7 @@
   ],
   "shots": {
     "heading": "實機畫面",
-    "intro": "以下畫面擷取自憑證控制台的展示環境，盤點目標為公開的測試網站。",
+    "intro": "以下畫面擷取自憑證控制台的展示環境，盤點目標為公開網站。",
     "items": [
       {
         "src": "images/nexus-cardea/overview.webp",
